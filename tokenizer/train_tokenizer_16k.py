@@ -1,10 +1,10 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "huggingface-hub>=0.25",
-#     "pyarrow>=15",
-#     "tokenizers>=0.20",
-#     "transformers>=4.45",
+#     "huggingface-hub==2.8.0",
+#     "pyarrow==27.0.0",
+#     "tokenizers==0.23.3",
+#     "transformers==5.27.1",
 # ]
 # ///
 # SPDX-License-Identifier: Apache-2.0
@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -22,6 +23,9 @@ VOCAB_SIZE = 16_384
 TOTAL_TRAIN_BYTES = 50_000_000
 WHITESPACE_SEED_LINES = 256
 WHITESPACE_SEED_SPACES = 64
+
+# Independent reference SHA-256 of the official tokenizer.json checked into this PR.
+EXPECTED_ARTIFACT_SHA256 = "9d9d4ca7076c3a70446a74568046fb4568e133bca7f04f0b8712092374120da8"
 
 BPE_PRETOKENIZE_REGEX = r"\r?\n| {2,}| ?\p{L}+|\p{N}| ?[^\s\p{L}\p{N}]+|\s+"
 
@@ -52,6 +56,27 @@ FW2_TRAIN_SHARDS = {
 }
 CODE_STACK_PATH = f"datasets/bigcode/the-stack-smol-xl@{CODE_STACK_REVISION}/data/python/data.json"
 CODE_PERMISSIVE_LICENSES = frozenset({"MIT", "Apache-2.0", "BSD-3-Clause", "BSD-2-Clause", "ISC"})
+CODE_EXCLUDED_PATH_PARTS = (
+    "site-packages",
+    "dist-packages",
+    "/venv/",
+    "venv/",
+    "/env/",
+    "env/",
+    ".venv",
+    "node_modules",
+)
+CODE_EXCLUDED_NOTICE_TERMS = (
+    "gnu general public",
+    "gnu lesser general public",
+    "agpl",
+    "lgpl",
+    "gpl-",
+    "creative commons",
+    "cc-by-nc",
+    "by-nc",
+    "llvm-exception",
+)
 
 STRESS_STRINGS = (
     "¿Cómo estás, niño? ¡Qué año tan extraño! «España» — ñÑ çÇ áéíóúü.",
@@ -72,7 +97,7 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def verify(model_dir: Path) -> None:
+def verify(model_dir: Path, check_official_sha: bool = True) -> None:
     """Verify SHA-256, portable config, vocab, specials, space merges, punct, and round-trip."""
     from transformers import AutoTokenizer
 
@@ -80,8 +105,13 @@ def verify(model_dir: Path) -> None:
     tok_json = model_dir / "tokenizer.json"
     actual_sha = sha256_file(tok_json)
     assert actual_sha == meta["artifact_sha256"], (
-        f"SHA-256 mismatch: expected {meta['artifact_sha256']}, got {actual_sha}"
+        f"Metadata SHA-256 mismatch: expected {meta['artifact_sha256']}, got {actual_sha}"
     )
+    if check_official_sha:
+        assert actual_sha == EXPECTED_ARTIFACT_SHA256, (
+            f"Official reference SHA-256 mismatch: expected {EXPECTED_ARTIFACT_SHA256}, "
+            f"got {actual_sha}"
+        )
 
     cfg = json.loads((model_dir / "tokenizer_config.json").read_text(encoding="utf-8"))
     assert cfg.get("tokenizer_class") == "PreTrainedTokenizerFast", cfg.get("tokenizer_class")
@@ -168,17 +198,25 @@ def _stream_fw2(fs, shard_path: str, budget_bytes: int) -> str:
     return b"".join(chunks).decode("utf-8", errors="ignore")
 
 
+def _is_clean_permissive_code(obj: dict, doc: str) -> bool:
+    lics = obj.get("max_stars_repo_licenses") or []
+    if not lics or not all(lic in CODE_PERMISSIVE_LICENSES for lic in lics):
+        return False
+    path_lower = str(obj.get("max_stars_repo_path") or "").lower()
+    if any(part in path_lower for part in CODE_EXCLUDED_PATH_PARTS):
+        return False
+    doc_lower = doc.lower()
+    return not any(term in doc_lower for term in CODE_EXCLUDED_NOTICE_TERMS)
+
+
 def _stream_permissive_python(fs, budget_bytes: int) -> str:
     chunks: list[bytes] = []
     acc = 0
     with fs.open(CODE_STACK_PATH, "rb") as remote_f:
         for raw_line in remote_f:
             obj = json.loads(raw_line)
-            lics = obj.get("max_stars_repo_licenses") or []
-            if not lics or not all(lic in CODE_PERMISSIVE_LICENSES for lic in lics):
-                continue
             doc = str(obj.get("content") or "").replace("\x00", "").strip()
-            if len(doc) < 50:
+            if len(doc) < 50 or not _is_clean_permissive_code(obj, doc):
                 continue
             acc, done = _append_doc_lines(chunks, acc, doc, budget_bytes)
             if done:
@@ -204,8 +242,8 @@ def _write_portable_config(out_dir: Path) -> None:
     cfg_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def train(out_dir: Path) -> None:
-    """Reproduce spanislm-16k-bpe-code10 from pinned FineWeb-2 train + permissive Python OSS."""
+def train(out_dir: Path, overwrite: bool = False) -> None:
+    """Train in a temp dir, compare against EXPECTED_ARTIFACT_SHA256, and copy only if valid."""
     from huggingface_hub import HfFileSystem
     from tokenizers import Regex, Tokenizer, decoders, models, pre_tokenizers, trainers
     from transformers import PreTrainedTokenizerFast
@@ -229,61 +267,82 @@ def train(out_dir: Path) -> None:
         tmp.write(seed_block)
         actual_bytes["whitespace_seed_bytes"] = len(seed_block.encode("utf-8"))
 
-    try:
-        tok = Tokenizer(models.BPE(unk_token="<|unk|>"))
-        tok.pre_tokenizer = pre_tokenizers.Sequence(
-            [
-                pre_tokenizers.Split(Regex(BPE_PRETOKENIZE_REGEX), behavior="isolated"),
-                pre_tokenizers.ByteLevel(add_prefix_space=False, use_regex=False),
-            ]
-        )
-        tok.decoder = decoders.ByteLevel()
-        trainer = trainers.BpeTrainer(
-            vocab_size=VOCAB_SIZE,
-            min_frequency=2,
-            special_tokens=SPECIAL_TOKENS,
-            initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
-            show_progress=False,
-        )
-        tok.train([str(mix_path)], trainer=trainer)
-    finally:
-        mix_path.unlink(missing_ok=True)
+    with tempfile.TemporaryDirectory() as stage_root:
+        stage_dir = Path(stage_root) / out_dir.name
+        stage_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            tok = Tokenizer(models.BPE(unk_token="<|unk|>"))
+            tok.pre_tokenizer = pre_tokenizers.Sequence(
+                [
+                    pre_tokenizers.Split(Regex(BPE_PRETOKENIZE_REGEX), behavior="isolated"),
+                    pre_tokenizers.ByteLevel(add_prefix_space=False, use_regex=False),
+                ]
+            )
+            tok.decoder = decoders.ByteLevel()
+            trainer = trainers.BpeTrainer(
+                vocab_size=VOCAB_SIZE,
+                min_frequency=2,
+                special_tokens=SPECIAL_TOKENS,
+                initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
+                show_progress=False,
+            )
+            tok.train([str(mix_path)], trainer=trainer)
+        finally:
+            mix_path.unlink(missing_ok=True)
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    hf_tok = PreTrainedTokenizerFast(
-        tokenizer_object=tok,
-        unk_token="<|unk|>",
-        bos_token="<|bos|>",
-        eos_token="<|endoftext|>",
-        pad_token="<|pad|>",
-        additional_special_tokens=SPECIAL_TOKENS[4:],
-    )
-    hf_tok.save_pretrained(str(out_dir))
-    _write_portable_config(out_dir)
+        hf_tok = PreTrainedTokenizerFast(
+            tokenizer_object=tok,
+            unk_token="<|unk|>",
+            bos_token="<|bos|>",
+            eos_token="<|endoftext|>",
+            pad_token="<|pad|>",
+            additional_special_tokens=SPECIAL_TOKENS[4:],
+        )
+        hf_tok.save_pretrained(str(stage_dir))
+        _write_portable_config(stage_dir)
 
-    meta = {
-        "id": out_dir.name,
-        "algo": "bytelevel_bpe",
-        "weights": WEIGHTS,
-        "actual_bytes": actual_bytes,
-        "total_bytes": sum(actual_bytes.values()),
-        "vocab_size": VOCAB_SIZE,
-        "dataset_revisions": {
-            "HuggingFaceFW/fineweb-2": FW2_REVISION,
-            "bigcode/the-stack-smol-xl": CODE_STACK_REVISION,
-        },
-        "artifact_sha256": sha256_file(out_dir / "tokenizer.json"),
-    }
-    (out_dir / "train_meta.json").write_text(
-        json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
-    verify(out_dir)
+        new_sha = sha256_file(stage_dir / "tokenizer.json")
+        meta = {
+            "id": out_dir.name,
+            "algo": "bytelevel_bpe",
+            "weights": WEIGHTS,
+            "actual_bytes": actual_bytes,
+            "total_bytes": sum(actual_bytes.values()),
+            "vocab_size": VOCAB_SIZE,
+            "dataset_revisions": {
+                "HuggingFaceFW/fineweb-2": FW2_REVISION,
+                "bigcode/the-stack-smol-xl": CODE_STACK_REVISION,
+            },
+            "artifact_sha256": new_sha,
+        }
+        (stage_dir / "train_meta.json").write_text(
+            json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        verify(stage_dir, check_official_sha=False)
+
+        if out_dir.exists() and new_sha != EXPECTED_ARTIFACT_SHA256 and not overwrite:
+            raise SystemExit(
+                f"ERROR: trained SHA-256 ({new_sha}) does not match official reference "
+                f"({EXPECTED_ARTIFACT_SHA256}); leaving {out_dir} untouched. "
+                "Use --overwrite to replace intentionally."
+            )
+
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for fname in ("tokenizer.json", "tokenizer_config.json", "train_meta.json"):
+            shutil.copyfile(stage_dir / fname, out_dir / fname)
+
+    verify(out_dir, check_official_sha=not overwrite)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     default_dir = Path(__file__).resolve().parent / "spanislm-16k-bpe-code10"
     parser.add_argument("--model-dir", type=Path, default=default_dir)
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Allow replacing an existing model-dir even if SHA-256 differs from official",
+    )
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--verify", action="store_true", help="Verify checked-in tokenizer")
     group.add_argument("--train", action="store_true", help="Retrain from HF sources")
@@ -291,7 +350,7 @@ def main() -> None:
     if args.verify:
         verify(args.model_dir)
     else:
-        train(args.model_dir)
+        train(args.model_dir, overwrite=args.overwrite)
 
 
 if __name__ == "__main__":

@@ -18,6 +18,9 @@
   },
   "total_bytes": 50015949,
   "vocab_size": 16384,
-  "recipe_fingerprint": "8941f6015b8bc5c7c8c0e8e7224993dc2b9d92d701d1b1a580415895b75f307b",
-  "artifact_sha256": "871c822f2b73bf24f012b5b98959b64b4fd6839e40d0a49e27d08e79fc056453"
+  "dataset_revisions": {
+    "HuggingFaceFW/fineweb-2": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+    "bigcode/the-stack-smol-xl": "e782ebf35c7e4cafccb08ca680b0a76706533067"
+  },
+  "artifact_sha256": "9d9d4ca7076c3a70446a74568046fb4568e133bca7f04f0b8712092374120da8"
 }
