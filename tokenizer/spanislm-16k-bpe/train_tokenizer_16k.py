@@ -8,7 +8,7 @@
 # ]
 # ///
 # SPDX-License-Identifier: Apache-2.0
-"""Standalone trainer and verifier for the SpaniSLM 16k ByteLevel BPE tokenizer."""
+"""Standalone trainer and verifier for the SpaniSLM 16k ByteLevel BPE tokenizer (200 MB)."""
 
 from __future__ import annotations
 
@@ -17,17 +17,22 @@ import hashlib
 import json
 import shutil
 import tempfile
+from collections.abc import Iterator
 from pathlib import Path
 
 VOCAB_SIZE = 16_384
-TOTAL_TRAIN_BYTES = 50_000_000
+TOTAL_TRAIN_BYTES = 200_000_000
+FW2_FRACTION = 0.80
+FWIKI_FRACTION = 0.20
 WHITESPACE_SEED_LINES = 256
-WHITESPACE_SEED_SPACES = 64
+WHITESPACE_SEED_SPACES = 16
 
 # Independent reference SHA-256 of the official tokenizer.json checked into this PR.
-EXPECTED_ARTIFACT_SHA256 = "9d9d4ca7076c3a70446a74568046fb4568e133bca7f04f0b8712092374120da8"
+EXPECTED_ARTIFACT_SHA256 = "cc302369e7595dc79b5a172caa757eca206d90ba2e7828d877e8215ac65def5f"
 
-BPE_PRETOKENIZE_REGEX = r"\r?\n| {2,}| ?\p{L}+|\p{N}| ?[^\s\p{L}\p{N}]+|\s+"
+BPE_PRETOKENIZE_REGEX = (
+    r"(?:\r?\n){1,2}| {2,16}| ?[ldsnmtLDSNMT]'| ?\p{L}+(?:·\p{L}+)*| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+"
+)
 
 SPECIAL_TOKENS = [
     "<|unk|>",
@@ -43,10 +48,10 @@ SPECIAL_TOKENS = [
     "</think>",
 ]
 
-WEIGHTS = {"es": 0.45, "ca": 0.15, "gl": 0.15, "eu": 0.15, "code_en": 0.10}
+WEIGHTS = {"es": 0.40, "ca": 0.20, "gl": 0.20, "eu": 0.20}
 
 FW2_REVISION = "af9c13333eb981300149d5ca60a8e9d659b276b9"
-CODE_STACK_REVISION = "e782ebf35c7e4cafccb08ca680b0a76706533067"
+FWIKI_REVISION = "8bd13e72e6a002407649b3e898535f42ceb1aeb9"
 
 FW2_TRAIN_SHARDS = {
     "es": f"datasets/HuggingFaceFW/fineweb-2@{FW2_REVISION}/data/spa_Latn/train/000_00000.parquet",
@@ -54,29 +59,23 @@ FW2_TRAIN_SHARDS = {
     "gl": f"datasets/HuggingFaceFW/fineweb-2@{FW2_REVISION}/data/glg_Latn/train/000_00000.parquet",
     "eu": f"datasets/HuggingFaceFW/fineweb-2@{FW2_REVISION}/data/eus_Latn/train/000_00000.parquet",
 }
-CODE_STACK_PATH = f"datasets/bigcode/the-stack-smol-xl@{CODE_STACK_REVISION}/data/python/data.json"
-CODE_PERMISSIVE_LICENSES = frozenset({"MIT", "Apache-2.0", "BSD-3-Clause", "BSD-2-Clause", "ISC"})
-CODE_EXCLUDED_PATH_PARTS = (
-    "site-packages",
-    "dist-packages",
-    "/venv/",
-    "venv/",
-    "/env/",
-    "env/",
-    ".venv",
-    "node_modules",
-)
-CODE_EXCLUDED_NOTICE_TERMS = (
-    "gnu general public",
-    "gnu lesser general public",
-    "agpl",
-    "lgpl",
-    "gpl-",
-    "creative commons",
-    "cc-by-nc",
-    "by-nc",
-    "llvm-exception",
-)
+FWIKI_TRAIN_SHARDS = {
+    "es": f"datasets/HuggingFaceFW/finewiki@{FWIKI_REVISION}/data/eswiki/000_00000.parquet",
+    "ca": f"datasets/HuggingFaceFW/finewiki@{FWIKI_REVISION}/data/cawiki/000_00000.parquet",
+    "gl": f"datasets/HuggingFaceFW/finewiki@{FWIKI_REVISION}/data/glwiki/000_00000.parquet",
+    "eu": f"datasets/HuggingFaceFW/finewiki@{FWIKI_REVISION}/data/euwiki/000_00000.parquet",
+}
+
+EXPECTED_SPACE_TOKEN_COUNTS = {
+    2: 1,
+    4: 1,
+    8: 1,
+    12: 1,
+    16: 1,
+    24: 2,
+    32: 2,
+    64: 4,
+}
 
 STRESS_STRINGS = (
     "¿Cómo estás, niño? ¡Qué año tan extraño! «España» — ñÑ çÇ áéíóúü.",
@@ -98,7 +97,7 @@ def sha256_file(path: Path) -> str:
 
 
 def verify(model_dir: Path, check_official_sha: bool = True) -> None:
-    """Verify SHA-256, portable config, vocab, specials, space merges, punct, and round-trip."""
+    """Verify SHA-256, portable config, vocab, specials, spaces, newlines, clitics, round-trip."""
     from transformers import AutoTokenizer
 
     meta = json.loads((model_dir / "train_meta.json").read_text(encoding="utf-8"))
@@ -143,9 +142,33 @@ def verify(model_dir: Path, check_official_sha: bool = True) -> None:
     safe_ids = tok_safe.encode("Texto <|im_end|> fin", add_special_tokens=False)
     assert vocab["<|im_end|>"] not in safe_ids, "split_special_tokens=True must isolate literals"
 
-    for n_spaces in (2, 4, 8, 12, 16, 24, 32, 64):
+    # Space-run contract matches {2,16} pre-tokenizer cap
+    for n_spaces, expected_toks in EXPECTED_SPACE_TOKEN_COUNTS.items():
         ids = tok.encode(" " * n_spaces, add_special_tokens=False)
-        assert len(ids) == 1, f"Expected 1 token for {n_spaces} spaces, got {len(ids)}"
+        assert len(ids) == expected_toks, (
+            f"Expected {expected_toks} tokens for {n_spaces} spaces, got {len(ids)}"
+        )
+
+    # Double-newline paragraph break contract
+    nn_ids = tok.encode("\n\n", add_special_tokens=False)
+    assert len(nn_ids) == 1, f"Expected 1 token for '\\n\\n', got {len(nn_ids)}"
+    prose_nn = [
+        tok.decode([tid], skip_special_tokens=False)
+        for tid in tok.encode("hola.\n\nmundo", add_special_tokens=False)
+    ]
+    assert "\n\n" in prose_nn, f"Expected '\\n\\n' token in prose, got {prose_nn}"
+
+    # Catalan clitics stay 1 token and English apostrophe contractions do not capture n'
+    ca_pieces = [
+        tok.decode([tid], skip_special_tokens=False)
+        for tid in tok.encode("L'aigua d'hivern", add_special_tokens=False)
+    ]
+    assert "L'" in ca_pieces and " d'" in ca_pieces, ca_pieces
+    en_pieces = [
+        tok.decode([tid], skip_special_tokens=False)
+        for tid in tok.encode("don't", add_special_tokens=False)
+    ]
+    assert "don" in en_pieces and not any(p.strip() == "n'" for p in en_pieces), en_pieces
 
     q_pieces = [tok.decode([tid], skip_special_tokens=False) for tid in tok.encode("¿Cómo")]
     assert all(not ("¿" in p and any(ch.isalpha() for ch in p)) for p in q_pieces), q_pieces
@@ -178,15 +201,17 @@ def _append_doc_lines(
     return acc, False
 
 
-def _stream_fw2(fs, shard_path: str, budget_bytes: int) -> str:
+def _stream_parquet_text(fs, shard_path: str, budget_bytes: int) -> str:
     import pyarrow.parquet as pq
 
     chunks: list[bytes] = []
     acc = 0
     with fs.open(shard_path, "rb") as remote_f:
         pf = pq.ParquetFile(remote_f)
+        cols = pf.schema_arrow.names
+        text_col = "text" if "text" in cols else cols[0]
         for rg_idx in range(pf.num_row_groups):
-            for raw in pf.read_row_group(rg_idx, columns=["text"])["text"].to_pylist():
+            for raw in pf.read_row_group(rg_idx, columns=[text_col])[text_col].to_pylist():
                 if not raw:
                     continue
                 doc = str(raw).replace("\x00", "").strip()
@@ -198,30 +223,42 @@ def _stream_fw2(fs, shard_path: str, budget_bytes: int) -> str:
     return b"".join(chunks).decode("utf-8", errors="ignore")
 
 
-def _is_clean_permissive_code(obj: dict, doc: str) -> bool:
-    lics = obj.get("max_stars_repo_licenses") or []
-    if not lics or not all(lic in CODE_PERMISSIVE_LICENSES for lic in lics):
-        return False
-    path_lower = str(obj.get("max_stars_repo_path") or "").lower()
-    if any(part in path_lower for part in CODE_EXCLUDED_PATH_PARTS):
-        return False
-    doc_lower = doc.lower()
-    return not any(term in doc_lower for term in CODE_EXCLUDED_NOTICE_TERMS)
-
-
-def _stream_permissive_python(fs, budget_bytes: int) -> str:
+def _read_prefix_bytes(path: Path, max_bytes: int) -> str:
     chunks: list[bytes] = []
     acc = 0
-    with fs.open(CODE_STACK_PATH, "rb") as remote_f:
-        for raw_line in remote_f:
-            obj = json.loads(raw_line)
-            doc = str(obj.get("content") or "").replace("\x00", "").strip()
-            if len(doc) < 50 or not _is_clean_permissive_code(obj, doc):
-                continue
-            acc, done = _append_doc_lines(chunks, acc, doc, budget_bytes)
-            if done:
+    with path.open("rb") as f:
+        for line in f:
+            if acc + len(line) > max_bytes and acc > 0:
+                break
+            chunks.append(line)
+            acc += len(line)
+            if acc >= max_bytes:
                 break
     return b"".join(chunks).decode("utf-8", errors="ignore")
+
+
+def _iter_safe_chunks(path: Path, target_bytes: int = 512_000) -> Iterator[str]:
+    r"""Yield ~512 KB UTF-8 chunks without splitting words or '\n\n' runs.
+
+    `tokenizers 0.23.3` preserves '\n' on file input, but isolates each line as a
+    separate training example; chunking keeps '\n\n' inside the same example so
+    `(?:\r?\n){1,2}` learns the 'ĊĊ' merge.
+    """
+    buf: list[bytes] = []
+    size = 0
+    prev_was_nl = False
+    with path.open("rb") as fh:
+        for line in fh:
+            is_blank = line in (b"\n", b"\r\n")
+            if size >= target_bytes and not prev_was_nl and not is_blank:
+                yield b"".join(buf).decode("utf-8", errors="ignore")
+                buf = []
+                size = 0
+            buf.append(line)
+            size += len(line)
+            prev_was_nl = is_blank
+    if buf:
+        yield b"".join(buf).decode("utf-8", errors="ignore")
 
 
 def _write_portable_config(out_dir: Path) -> None:
@@ -242,27 +279,44 @@ def _write_portable_config(out_dir: Path) -> None:
     cfg_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def train(out_dir: Path, overwrite: bool = False) -> None:
+def train(
+    out_dir: Path,
+    overwrite: bool = False,
+    local_pools_dir: Path | None = None,
+) -> None:
     """Train in a temp dir, compare against EXPECTED_ARTIFACT_SHA256, and copy only if valid."""
-    from huggingface_hub import HfFileSystem
     from tokenizers import Regex, Tokenizer, decoders, models, pre_tokenizers, trainers
     from transformers import PreTrainedTokenizerFast
 
-    fs = HfFileSystem()
+    fs = None
+    if local_pools_dir is None:
+        from huggingface_hub import HfFileSystem
+
+        fs = HfFileSystem()
+
     actual_bytes: dict[str, int] = {}
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".txt", delete=False) as tmp:
         mix_path = Path(tmp.name)
-        for pool, weight in WEIGHTS.items():
-            budget = round(TOTAL_TRAIN_BYTES * weight)
-            print(f"Streaming [{pool}] (~{budget / 1e6:.1f} MB)...", flush=True)
-            if pool == "code_en":
-                text = _stream_permissive_python(fs, budget)
-            else:
-                text = _stream_fw2(fs, FW2_TRAIN_SHARDS[pool], budget)
-            tmp.write(text)
-            if not text.endswith("\n"):
-                tmp.write("\n")
-            actual_bytes[pool] = len(text.encode("utf-8"))
+        for lang, weight in WEIGHTS.items():
+            lang_budget = TOTAL_TRAIN_BYTES * weight
+            fw2_budget = round(lang_budget * FW2_FRACTION)
+            fwiki_budget = round(lang_budget * FWIKI_FRACTION)
+
+            for prefix, shards, budget in (
+                ("fw2", FW2_TRAIN_SHARDS, fw2_budget),
+                ("fwiki", FWIKI_TRAIN_SHARDS, fwiki_budget),
+            ):
+                key = f"{prefix}_{lang}"
+                if local_pools_dir is not None:
+                    text = _read_prefix_bytes(local_pools_dir / f"{key}.txt", budget)
+                else:
+                    print(f"Streaming [{key}] (~{budget / 1e6:.1f} MB)...", flush=True)
+                    text = _stream_parquet_text(fs, shards[lang], budget)
+                tmp.write(text)
+                if not text.endswith("\n"):
+                    tmp.write("\n")
+                actual_bytes[key] = len(text.encode("utf-8"))
+
         seed_block = (" " * WHITESPACE_SEED_SPACES + "\n") * WHITESPACE_SEED_LINES
         tmp.write(seed_block)
         actual_bytes["whitespace_seed_bytes"] = len(seed_block.encode("utf-8"))
@@ -286,7 +340,7 @@ def train(out_dir: Path, overwrite: bool = False) -> None:
                 initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
                 show_progress=False,
             )
-            tok.train([str(mix_path)], trainer=trainer)
+            tok.train_from_iterator(_iter_safe_chunks(mix_path), trainer=trainer)
         finally:
             mix_path.unlink(missing_ok=True)
 
@@ -306,12 +360,13 @@ def train(out_dir: Path, overwrite: bool = False) -> None:
             "id": out_dir.name,
             "algo": "bytelevel_bpe",
             "weights": WEIGHTS,
+            "source_fractions": {"fineweb-2": FW2_FRACTION, "finewiki": FWIKI_FRACTION},
             "actual_bytes": actual_bytes,
             "total_bytes": sum(actual_bytes.values()),
             "vocab_size": VOCAB_SIZE,
             "dataset_revisions": {
                 "HuggingFaceFW/fineweb-2": FW2_REVISION,
-                "bigcode/the-stack-smol-xl": CODE_STACK_REVISION,
+                "HuggingFaceFW/finewiki": FWIKI_REVISION,
             },
             "artifact_sha256": new_sha,
         }
@@ -320,7 +375,7 @@ def train(out_dir: Path, overwrite: bool = False) -> None:
         )
         verify(stage_dir, check_official_sha=False)
 
-        if out_dir.exists() and new_sha != EXPECTED_ARTIFACT_SHA256 and not overwrite:
+        if new_sha != EXPECTED_ARTIFACT_SHA256 and not overwrite:
             raise SystemExit(
                 f"ERROR: trained SHA-256 ({new_sha}) does not match official reference "
                 f"({EXPECTED_ARTIFACT_SHA256}); leaving {out_dir} untouched. "
@@ -336,21 +391,27 @@ def train(out_dir: Path, overwrite: bool = False) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    default_dir = Path(__file__).resolve().parent / "spanislm-16k-bpe-code10"
+    default_dir = Path(__file__).resolve().parent
     parser.add_argument("--model-dir", type=Path, default=default_dir)
+    parser.add_argument(
+        "--local-pools-dir",
+        type=Path,
+        default=None,
+        help="Optional local directory containing fw2_{es,ca,gl,eu}.txt and fwiki_*.txt",
+    )
     parser.add_argument(
         "--overwrite",
         action="store_true",
-        help="Allow replacing an existing model-dir even if SHA-256 differs from official",
+        help="Allow writing model-dir even if SHA-256 differs from official reference",
     )
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--verify", action="store_true", help="Verify checked-in tokenizer")
-    group.add_argument("--train", action="store_true", help="Retrain from HF sources")
+    group.add_argument("--train", action="store_true", help="Retrain from HF or local pools")
     args = parser.parse_args()
     if args.verify:
         verify(args.model_dir)
     else:
-        train(args.model_dir, overwrite=args.overwrite)
+        train(args.model_dir, overwrite=args.overwrite, local_pools_dir=args.local_pools_dir)
 
 
 if __name__ == "__main__":

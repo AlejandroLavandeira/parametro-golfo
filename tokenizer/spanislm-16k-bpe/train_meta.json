@@ -1,0 +1,32 @@
+{
+  "id": "spanislm-16k-bpe",
+  "algo": "bytelevel_bpe",
+  "weights": {
+    "es": 0.4,
+    "ca": 0.2,
+    "gl": 0.2,
+    "eu": 0.2
+  },
+  "source_fractions": {
+    "fineweb-2": 0.8,
+    "finewiki": 0.2
+  },
+  "actual_bytes": {
+    "fw2_es": 63999880,
+    "fwiki_es": 15999618,
+    "fw2_ca": 31999368,
+    "fwiki_ca": 7999938,
+    "fw2_gl": 31999978,
+    "fwiki_gl": 7999986,
+    "fw2_eu": 31999316,
+    "fwiki_eu": 7999882,
+    "whitespace_seed_bytes": 4352
+  },
+  "total_bytes": 200002318,
+  "vocab_size": 16384,
+  "dataset_revisions": {
+    "HuggingFaceFW/fineweb-2": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+    "HuggingFaceFW/finewiki": "8bd13e72e6a002407649b3e898535f42ceb1aeb9"
+  },
+  "artifact_sha256": "cc302369e7595dc79b5a172caa757eca206d90ba2e7828d877e8215ac65def5f"
+}
