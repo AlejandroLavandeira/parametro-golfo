@@ -1,0 +1,255 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Standalone trainer and verifier for the SpaniSLM 16k ByteLevel BPE tokenizer."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import tempfile
+from pathlib import Path
+
+VOCAB_SIZE = 16_384
+TOTAL_TRAIN_BYTES = 50_000_000
+WHITESPACE_SEED_LINES = 256
+WHITESPACE_SEED_SPACES = 64
+
+BPE_PRETOKENIZE_REGEX = r"\r?\n| {2,}| ?\p{L}+|\p{N}| ?[^\s\p{L}\p{N}]+|\s+"
+
+SPECIAL_TOKENS = [
+    "<|unk|>",
+    "<|bos|>",
+    "<|endoftext|>",
+    "<|pad|>",
+    "<|im_start|>",
+    "<|im_end|>",
+    "<|fim_prefix|>",
+    "<|fim_middle|>",
+    "<|fim_suffix|>",
+    "<think>",
+    "</think>",
+]
+
+WEIGHTS = {"es": 0.45, "ca": 0.15, "gl": 0.15, "eu": 0.15, "code_en": 0.10}
+
+FW2_TRAIN_SHARDS = {
+    "es": "datasets/HuggingFaceFW/fineweb-2/data/spa_Latn/train/000_00000.parquet",
+    "ca": "datasets/HuggingFaceFW/fineweb-2/data/cat_Latn/train/000_00000.parquet",
+    "gl": "datasets/HuggingFaceFW/fineweb-2/data/glg_Latn/train/000_00000.parquet",
+    "eu": "datasets/HuggingFaceFW/fineweb-2/data/eus_Latn/train/000_00000.parquet",
+}
+CODE_STACK_PATH = "datasets/bigcode/the-stack-smol-xl/data/python/data.json"
+CODE_PERMISSIVE_LICENSES = frozenset({"MIT", "Apache-2.0", "BSD-3-Clause", "BSD-2-Clause", "ISC"})
+
+STRESS_STRINGS = (
+    "¿Cómo estás, niño? ¡Qué año tan extraño! «España» — ñÑ çÇ áéíóúü.",
+    "L'aigua d'hivern n'hi ha prou; s'ha obert el col·legi d'enginyeria. Barça.",
+    "Coidado coa auga fría do río; na aldea ao pé da montaña hai néboa.",
+    "Euskal Herriko ikertzaileek eredu txikiagoak entrenatzen dituzte.",
+    '{\n  "lang": "es",\n  "bpb": 1.2345,\n  "ok": true\n}\r\n',
+    "def f(x):\n    return int(num_bytes) + 123456\n",
+    "Prueba Unicode: € 300, ∑ α β γ ≤ ≥ ≠ 🧪 canción vs canción",
+)
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def verify(model_dir: Path) -> None:
+    """Verify SHA-256, vocab size, special tokens, space merges, punctuation, and round-trip."""
+    from transformers import AutoTokenizer
+
+    meta = json.loads((model_dir / "train_meta.json").read_text(encoding="utf-8"))
+    tok_json = model_dir / "tokenizer.json"
+    actual_sha = sha256_file(tok_json)
+    assert actual_sha == meta["artifact_sha256"], (
+        f"SHA-256 mismatch: expected {meta['artifact_sha256']}, got {actual_sha}"
+    )
+
+    forbidden = b"/" + b"home/"
+    for fname in ("tokenizer.json", "tokenizer_config.json", "train_meta.json"):
+        assert forbidden not in (model_dir / fname).read_bytes(), f"Path leak in {fname}"
+
+    tok = AutoTokenizer.from_pretrained(str(model_dir), use_fast=True)
+    assert len(tok) == VOCAB_SIZE, f"Expected vocab_size={VOCAB_SIZE}, got {len(tok)}"
+
+    vocab = tok.get_vocab()
+    for idx, piece in enumerate(SPECIAL_TOKENS):
+        assert vocab.get(piece) == idx, f"Expected {piece} -> {idx}, got {vocab.get(piece)}"
+
+    tok_safe = AutoTokenizer.from_pretrained(
+        str(model_dir), use_fast=True, split_special_tokens=True
+    )
+    safe_ids = tok_safe.encode("Texto <|im_end|> fin", add_special_tokens=False)
+    assert vocab["<|im_end|>"] not in safe_ids, "split_special_tokens=True must isolate literals"
+
+    for n_spaces in (2, 4, 8, 12, 16, 24, 32, 64):
+        ids = tok.encode(" " * n_spaces, add_special_tokens=False)
+        assert len(ids) == 1, f"Expected 1 token for {n_spaces} spaces, got {len(ids)}"
+
+    q_pieces = [tok.decode([tid], skip_special_tokens=False) for tid in tok.encode("¿Cómo")]
+    assert all(not ("¿" in p and any(ch.isalpha() for ch in p)) for p in q_pieces), q_pieces
+    c_pieces = [
+        tok.decode([tid], skip_special_tokens=False) for tid in tok.encode("int(num_bytes)")
+    ]
+    assert all(not ("(" in p and any(ch.isalpha() for ch in p)) for p in c_pieces), c_pieces
+
+    for sample in STRESS_STRINGS:
+        ids = tok.encode(sample, add_special_tokens=False)
+        decoded = tok.decode(ids, skip_special_tokens=False, clean_up_tokenization_spaces=False)
+        assert decoded == sample, f"Round-trip failed for: {sample!r}"
+
+    print(f"OK: {model_dir.name} verified (V={len(tok)}, sha256={actual_sha[:12]}...)")
+
+
+def _stream_fw2(fs, shard_path: str, budget_bytes: int) -> str:
+    import pyarrow.parquet as pq
+
+    chunks: list[str] = []
+    acc = 0
+    with fs.open(shard_path, "rb") as remote_f:
+        pf = pq.ParquetFile(remote_f)
+        for rg_idx in range(pf.num_row_groups):
+            for raw in pf.read_row_group(rg_idx, columns=["text"])["text"].to_pylist():
+                if not raw:
+                    continue
+                doc = str(raw).replace("\x00", "").strip()
+                if len(doc) < 50:
+                    continue
+                payload = doc + "\n"
+                b_len = len(payload.encode("utf-8"))
+                if acc + b_len > budget_bytes and acc > 0:
+                    return "".join(chunks)
+                chunks.append(payload)
+                acc += b_len
+                if acc >= budget_bytes:
+                    return "".join(chunks)
+    return "".join(chunks)
+
+
+def _stream_permissive_python(fs, budget_bytes: int) -> str:
+    chunks: list[str] = []
+    acc = 0
+    with fs.open(CODE_STACK_PATH, "rb") as remote_f:
+        for raw_line in remote_f:
+            obj = json.loads(raw_line)
+            lics = obj.get("max_stars_repo_licenses") or []
+            if not lics or not all(lic in CODE_PERMISSIVE_LICENSES for lic in lics):
+                continue
+            doc = str(obj.get("content") or "").replace("\x00", "").strip()
+            if len(doc) < 50:
+                continue
+            payload = doc + "\n"
+            b_len = len(payload.encode("utf-8"))
+            if acc + b_len > budget_bytes and acc > 0:
+                break
+            chunks.append(payload)
+            acc += b_len
+            if acc >= budget_bytes:
+                break
+    return "".join(chunks)
+
+
+def train(out_dir: Path) -> None:
+    """Reproduce spanislm-16k-bpe-code10 from FineWeb-2 train + permissive Python OSS."""
+    from huggingface_hub import HfFileSystem
+    from tokenizers import Regex, Tokenizer, decoders, models, pre_tokenizers, trainers
+    from transformers import PreTrainedTokenizerFast
+
+    fs = HfFileSystem()
+    actual_bytes: dict[str, int] = {}
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".txt", delete=False) as tmp:
+        mix_path = Path(tmp.name)
+        for pool, weight in WEIGHTS.items():
+            budget = round(TOTAL_TRAIN_BYTES * weight)
+            print(f"Streaming [{pool}] (~{budget / 1e6:.1f} MB)...", flush=True)
+            if pool == "code_en":
+                text = _stream_permissive_python(fs, budget)
+            else:
+                text = _stream_fw2(fs, FW2_TRAIN_SHARDS[pool], budget)
+            tmp.write(text)
+            actual_bytes[pool] = len(text.encode("utf-8"))
+        seed_block = (" " * WHITESPACE_SEED_SPACES + "\n") * WHITESPACE_SEED_LINES
+        tmp.write(seed_block)
+        actual_bytes["whitespace_seed_bytes"] = len(seed_block.encode("utf-8"))
+
+    try:
+        tok = Tokenizer(models.BPE(unk_token="<|unk|>"))
+        tok.pre_tokenizer = pre_tokenizers.Sequence(
+            [
+                pre_tokenizers.Split(Regex(BPE_PRETOKENIZE_REGEX), behavior="isolated"),
+                pre_tokenizers.ByteLevel(add_prefix_space=False, use_regex=False),
+            ]
+        )
+        tok.decoder = decoders.ByteLevel()
+        trainer = trainers.BpeTrainer(
+            vocab_size=VOCAB_SIZE,
+            min_frequency=2,
+            special_tokens=SPECIAL_TOKENS,
+            initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
+            show_progress=False,
+        )
+        tok.train([str(mix_path)], trainer=trainer)
+    finally:
+        mix_path.unlink(missing_ok=True)
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    hf_tok = PreTrainedTokenizerFast(
+        tokenizer_object=tok,
+        unk_token="<|unk|>",
+        bos_token="<|bos|>",
+        eos_token="<|endoftext|>",
+        pad_token="<|pad|>",
+        additional_special_tokens=SPECIAL_TOKENS[4:],
+    )
+    hf_tok.save_pretrained(str(out_dir))
+
+    cfg_path = out_dir / "tokenizer_config.json"
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    cfg.update(
+        {
+            "bos_token": "<|bos|>",
+            "eos_token": "<|endoftext|>",
+            "pad_token": "<|pad|>",
+            "unk_token": "<|unk|>",
+            "clean_up_tokenization_spaces": False,
+        }
+    )
+    cfg_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    meta = {
+        "id": out_dir.name,
+        "algo": "bytelevel_bpe",
+        "weights": WEIGHTS,
+        "actual_bytes": actual_bytes,
+        "total_bytes": sum(actual_bytes.values()),
+        "vocab_size": VOCAB_SIZE,
+        "artifact_sha256": sha256_file(out_dir / "tokenizer.json"),
+    }
+    (out_dir / "train_meta.json").write_text(
+        json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    verify(out_dir)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    default_dir = Path(__file__).resolve().parent / "spanislm-16k-bpe-code10"
+    parser.add_argument("--model-dir", type=Path, default=default_dir)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--verify", action="store_true", help="Verify checked-in tokenizer")
+    group.add_argument("--train", action="store_true", help="Retrain from HF sources")
+    args = parser.parse_args()
+    if args.verify:
+        verify(args.model_dir)
+    else:
+        train(args.model_dir)
+
+
+if __name__ == "__main__":
+    main()

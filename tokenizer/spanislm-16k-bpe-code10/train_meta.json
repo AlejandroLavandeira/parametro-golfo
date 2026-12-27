@@ -1,0 +1,23 @@
+{
+  "id": "spanislm-16k-bpe-code10",
+  "algo": "bytelevel_bpe",
+  "weights": {
+    "es": 0.45,
+    "ca": 0.15,
+    "gl": 0.15,
+    "eu": 0.15,
+    "code_en": 0.1
+  },
+  "actual_bytes": {
+    "es": 22499950,
+    "ca": 7499867,
+    "gl": 7499744,
+    "eu": 7499759,
+    "code_en": 4999989,
+    "whitespace_seed_bytes": 16640
+  },
+  "total_bytes": 50015949,
+  "vocab_size": 16384,
+  "recipe_fingerprint": "8941f6015b8bc5c7c8c0e8e7224993dc2b9d92d701d1b1a580415895b75f307b",
+  "artifact_sha256": "871c822f2b73bf24f012b5b98959b64b4fd6839e40d0a49e27d08e79fc056453"
+}
