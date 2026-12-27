@@ -1,8 +1,10 @@
 {
-  "backend": "tokenizers",
+  "tokenizer_class": "PreTrainedTokenizerFast",
   "bos_token": "<|bos|>",
   "eos_token": "<|endoftext|>",
-  "extra_special_tokens": [
+  "pad_token": "<|pad|>",
+  "unk_token": "<|unk|>",
+  "additional_special_tokens": [
     "<|im_start|>",
     "<|im_end|>",
     "<|fim_prefix|>",
@@ -12,8 +14,5 @@
     "</think>"
   ],
   "model_max_length": 1000000000000000019884624838656,
-  "pad_token": "<|pad|>",
-  "tokenizer_class": "TokenizersBackend",
-  "unk_token": "<|unk|>",
   "clean_up_tokenization_spaces": false
 }

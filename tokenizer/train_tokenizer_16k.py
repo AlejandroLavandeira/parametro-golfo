@@ -1,3 +1,12 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = [
+#     "huggingface-hub>=0.25",
+#     "pyarrow>=15",
+#     "tokenizers>=0.20",
+#     "transformers>=4.45",
+# ]
+# ///
 # SPDX-License-Identifier: Apache-2.0
 """Standalone trainer and verifier for the SpaniSLM 16k ByteLevel BPE tokenizer."""
 
@@ -32,13 +41,16 @@ SPECIAL_TOKENS = [
 
 WEIGHTS = {"es": 0.45, "ca": 0.15, "gl": 0.15, "eu": 0.15, "code_en": 0.10}
 
+FW2_REVISION = "af9c13333eb981300149d5ca60a8e9d659b276b9"
+CODE_STACK_REVISION = "e782ebf35c7e4cafccb08ca680b0a76706533067"
+
 FW2_TRAIN_SHARDS = {
-    "es": "datasets/HuggingFaceFW/fineweb-2/data/spa_Latn/train/000_00000.parquet",
-    "ca": "datasets/HuggingFaceFW/fineweb-2/data/cat_Latn/train/000_00000.parquet",
-    "gl": "datasets/HuggingFaceFW/fineweb-2/data/glg_Latn/train/000_00000.parquet",
-    "eu": "datasets/HuggingFaceFW/fineweb-2/data/eus_Latn/train/000_00000.parquet",
+    "es": f"datasets/HuggingFaceFW/fineweb-2@{FW2_REVISION}/data/spa_Latn/train/000_00000.parquet",
+    "ca": f"datasets/HuggingFaceFW/fineweb-2@{FW2_REVISION}/data/cat_Latn/train/000_00000.parquet",
+    "gl": f"datasets/HuggingFaceFW/fineweb-2@{FW2_REVISION}/data/glg_Latn/train/000_00000.parquet",
+    "eu": f"datasets/HuggingFaceFW/fineweb-2@{FW2_REVISION}/data/eus_Latn/train/000_00000.parquet",
 }
-CODE_STACK_PATH = "datasets/bigcode/the-stack-smol-xl/data/python/data.json"
+CODE_STACK_PATH = f"datasets/bigcode/the-stack-smol-xl@{CODE_STACK_REVISION}/data/python/data.json"
 CODE_PERMISSIVE_LICENSES = frozenset({"MIT", "Apache-2.0", "BSD-3-Clause", "BSD-2-Clause", "ISC"})
 
 STRESS_STRINGS = (
@@ -61,7 +73,7 @@ def sha256_file(path: Path) -> str:
 
 
 def verify(model_dir: Path) -> None:
-    """Verify SHA-256, vocab size, special tokens, space merges, punctuation, and round-trip."""
+    """Verify SHA-256, portable config, vocab, specials, space merges, punct, and round-trip."""
     from transformers import AutoTokenizer
 
     meta = json.loads((model_dir / "train_meta.json").read_text(encoding="utf-8"))
@@ -71,16 +83,29 @@ def verify(model_dir: Path) -> None:
         f"SHA-256 mismatch: expected {meta['artifact_sha256']}, got {actual_sha}"
     )
 
+    cfg = json.loads((model_dir / "tokenizer_config.json").read_text(encoding="utf-8"))
+    assert cfg.get("tokenizer_class") == "PreTrainedTokenizerFast", cfg.get("tokenizer_class")
+    assert "backend" not in cfg, "Non-portable transformers 5.x key 'backend' found"
+    assert "extra_special_tokens" not in cfg, (
+        "Non-portable transformers 5.x key 'extra_special_tokens' found"
+    )
+
     forbidden = b"/" + b"home/"
     for fname in ("tokenizer.json", "tokenizer_config.json", "train_meta.json"):
         assert forbidden not in (model_dir / fname).read_bytes(), f"Path leak in {fname}"
 
     tok = AutoTokenizer.from_pretrained(str(model_dir), use_fast=True)
     assert len(tok) == VOCAB_SIZE, f"Expected vocab_size={VOCAB_SIZE}, got {len(tok)}"
+    assert (tok.unk_token_id, tok.bos_token_id, tok.eos_token_id, tok.pad_token_id) == (0, 1, 2, 3)
 
     vocab = tok.get_vocab()
     for idx, piece in enumerate(SPECIAL_TOKENS):
         assert vocab.get(piece) == idx, f"Expected {piece} -> {idx}, got {vocab.get(piece)}"
+
+    # Confirm explicit-EOS contract: add_special_tokens=True does NOT auto-insert BOS/EOS
+    assert tok.encode("Hola mundo", add_special_tokens=True) == tok.encode(
+        "Hola mundo", add_special_tokens=False
+    ), "Unexpected auto BOS/EOS insertion"
 
     tok_safe = AutoTokenizer.from_pretrained(
         str(model_dir), use_fast=True, split_special_tokens=True
@@ -107,10 +132,26 @@ def verify(model_dir: Path) -> None:
     print(f"OK: {model_dir.name} verified (V={len(tok)}, sha256={actual_sha[:12]}...)")
 
 
+def _append_doc_lines(
+    chunks: list[bytes], acc: int, doc: str, budget_bytes: int
+) -> tuple[int, bool]:
+    """Slice on exact UTF-8 line boundaries (matching byte-prefix slicing)."""
+    payload = doc + "\n"
+    for line in payload.splitlines(keepends=True):
+        line_b = line.encode("utf-8")
+        if acc + len(line_b) > budget_bytes and acc > 0:
+            return acc, True
+        chunks.append(line_b)
+        acc += len(line_b)
+        if acc >= budget_bytes:
+            return acc, True
+    return acc, False
+
+
 def _stream_fw2(fs, shard_path: str, budget_bytes: int) -> str:
     import pyarrow.parquet as pq
 
-    chunks: list[str] = []
+    chunks: list[bytes] = []
     acc = 0
     with fs.open(shard_path, "rb") as remote_f:
         pf = pq.ParquetFile(remote_f)
@@ -121,19 +162,14 @@ def _stream_fw2(fs, shard_path: str, budget_bytes: int) -> str:
                 doc = str(raw).replace("\x00", "").strip()
                 if len(doc) < 50:
                     continue
-                payload = doc + "\n"
-                b_len = len(payload.encode("utf-8"))
-                if acc + b_len > budget_bytes and acc > 0:
-                    return "".join(chunks)
-                chunks.append(payload)
-                acc += b_len
-                if acc >= budget_bytes:
-                    return "".join(chunks)
-    return "".join(chunks)
+                acc, done = _append_doc_lines(chunks, acc, doc, budget_bytes)
+                if done:
+                    return b"".join(chunks).decode("utf-8", errors="ignore")
+    return b"".join(chunks).decode("utf-8", errors="ignore")
 
 
 def _stream_permissive_python(fs, budget_bytes: int) -> str:
-    chunks: list[str] = []
+    chunks: list[bytes] = []
     acc = 0
     with fs.open(CODE_STACK_PATH, "rb") as remote_f:
         for raw_line in remote_f:
@@ -144,19 +180,32 @@ def _stream_permissive_python(fs, budget_bytes: int) -> str:
             doc = str(obj.get("content") or "").replace("\x00", "").strip()
             if len(doc) < 50:
                 continue
-            payload = doc + "\n"
-            b_len = len(payload.encode("utf-8"))
-            if acc + b_len > budget_bytes and acc > 0:
+            acc, done = _append_doc_lines(chunks, acc, doc, budget_bytes)
+            if done:
                 break
-            chunks.append(payload)
-            acc += b_len
-            if acc >= budget_bytes:
-                break
-    return "".join(chunks)
+    return b"".join(chunks).decode("utf-8", errors="ignore")
+
+
+def _write_portable_config(out_dir: Path) -> None:
+    """Write a transformers 4.x and 5.x compatible tokenizer_config.json."""
+    cfg_path = out_dir / "tokenizer_config.json"
+    existing = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
+    max_len = existing.get("model_max_length", 1000000000000000019884624838656)
+    cfg = {
+        "tokenizer_class": "PreTrainedTokenizerFast",
+        "bos_token": "<|bos|>",
+        "eos_token": "<|endoftext|>",
+        "pad_token": "<|pad|>",
+        "unk_token": "<|unk|>",
+        "additional_special_tokens": SPECIAL_TOKENS[4:],
+        "model_max_length": max_len,
+        "clean_up_tokenization_spaces": False,
+    }
+    cfg_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def train(out_dir: Path) -> None:
-    """Reproduce spanislm-16k-bpe-code10 from FineWeb-2 train + permissive Python OSS."""
+    """Reproduce spanislm-16k-bpe-code10 from pinned FineWeb-2 train + permissive Python OSS."""
     from huggingface_hub import HfFileSystem
     from tokenizers import Regex, Tokenizer, decoders, models, pre_tokenizers, trainers
     from transformers import PreTrainedTokenizerFast
@@ -173,6 +222,8 @@ def train(out_dir: Path) -> None:
             else:
                 text = _stream_fw2(fs, FW2_TRAIN_SHARDS[pool], budget)
             tmp.write(text)
+            if not text.endswith("\n"):
+                tmp.write("\n")
             actual_bytes[pool] = len(text.encode("utf-8"))
         seed_block = (" " * WHITESPACE_SEED_SPACES + "\n") * WHITESPACE_SEED_LINES
         tmp.write(seed_block)
@@ -208,19 +259,7 @@ def train(out_dir: Path) -> None:
         additional_special_tokens=SPECIAL_TOKENS[4:],
     )
     hf_tok.save_pretrained(str(out_dir))
-
-    cfg_path = out_dir / "tokenizer_config.json"
-    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-    cfg.update(
-        {
-            "bos_token": "<|bos|>",
-            "eos_token": "<|endoftext|>",
-            "pad_token": "<|pad|>",
-            "unk_token": "<|unk|>",
-            "clean_up_tokenization_spaces": False,
-        }
-    )
-    cfg_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    _write_portable_config(out_dir)
 
     meta = {
         "id": out_dir.name,
@@ -229,6 +268,10 @@ def train(out_dir: Path) -> None:
         "actual_bytes": actual_bytes,
         "total_bytes": sum(actual_bytes.values()),
         "vocab_size": VOCAB_SIZE,
+        "dataset_revisions": {
+            "HuggingFaceFW/fineweb-2": FW2_REVISION,
+            "bigcode/the-stack-smol-xl": CODE_STACK_REVISION,
+        },
         "artifact_sha256": sha256_file(out_dir / "tokenizer.json"),
     }
     (out_dir / "train_meta.json").write_text(
