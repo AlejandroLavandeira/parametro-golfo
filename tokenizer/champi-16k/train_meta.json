@@ -1,0 +1,32 @@
+{
+  "id": "champi-16k",
+  "algo": "bytelevel_bpe",
+  "weights": {
+    "es": 0.55,
+    "ca": 0.15,
+    "gl": 0.15,
+    "eu": 0.15
+  },
+  "source_fractions": {
+    "fineweb-2": 0.8,
+    "finewiki": 0.2
+  },
+  "actual_bytes": {
+    "fw2_es": 87999923,
+    "fwiki_es": 21999308,
+    "fw2_ca": 23999754,
+    "fwiki_ca": 5999790,
+    "fw2_gl": 23999797,
+    "fwiki_gl": 5999878,
+    "fw2_eu": 23999802,
+    "fwiki_eu": 5999959,
+    "whitespace_seed_bytes": 8320
+  },
+  "total_bytes": 200006531,
+  "vocab_size": 16384,
+  "dataset_revisions": {
+    "HuggingFaceFW/fineweb-2": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+    "HuggingFaceFW/finewiki": "8bd13e72e6a002407649b3e898535f42ceb1aeb9"
+  },
+  "artifact_sha256": "50e4c2d288594a78d716b6797e92ceb1054e199e624f83dbc3e96d7c06d1d8e4"
+}

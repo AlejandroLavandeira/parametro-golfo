@@ -24,14 +24,14 @@ VOCAB_SIZE = 16_384
 TOTAL_TRAIN_BYTES = 200_000_000
 FW2_FRACTION = 0.80
 FWIKI_FRACTION = 0.20
-WHITESPACE_SEED_LINES = 256
-WHITESPACE_SEED_SPACES = 16
+WHITESPACE_SEED_LINES = 128
+WHITESPACE_SEED_SPACES = 64
 
 # Independent reference SHA-256 of the official tokenizer.json checked into this PR.
-EXPECTED_ARTIFACT_SHA256 = "cc302369e7595dc79b5a172caa757eca206d90ba2e7828d877e8215ac65def5f"
+EXPECTED_ARTIFACT_SHA256 = "50e4c2d288594a78d716b6797e92ceb1054e199e624f83dbc3e96d7c06d1d8e4"
 
 BPE_PRETOKENIZE_REGEX = (
-    r"(?:\r?\n){1,2}| {2,16}| ?[ldsnmtLDSNMT]'| ?\p{L}+(?:·\p{L}+)*| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+"
+    r"(?:\r?\n){1,2}| {2,64}| ?[ldsnmtLDSNMT]'| ?\p{L}+(?:·\p{L}+)*| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+"
 )
 
 SPECIAL_TOKENS = [
@@ -48,7 +48,7 @@ SPECIAL_TOKENS = [
     "</think>",
 ]
 
-WEIGHTS = {"es": 0.40, "ca": 0.20, "gl": 0.20, "eu": 0.20}
+WEIGHTS = {"es": 0.55, "ca": 0.15, "gl": 0.15, "eu": 0.15}
 
 FW2_REVISION = "af9c13333eb981300149d5ca60a8e9d659b276b9"
 FWIKI_REVISION = "8bd13e72e6a002407649b3e898535f42ceb1aeb9"
@@ -72,9 +72,12 @@ EXPECTED_SPACE_TOKEN_COUNTS = {
     8: 1,
     12: 1,
     16: 1,
-    24: 2,
-    32: 2,
-    64: 4,
+    24: 1,
+    32: 1,
+    48: 1,
+    64: 1,
+    96: 2,
+    128: 2,
 }
 
 STRESS_STRINGS = (
@@ -142,7 +145,7 @@ def verify(model_dir: Path, check_official_sha: bool = True) -> None:
     safe_ids = tok_safe.encode("Texto <|im_end|> fin", add_special_tokens=False)
     assert vocab["<|im_end|>"] not in safe_ids, "split_special_tokens=True must isolate literals"
 
-    # Space-run contract matches {2,16} pre-tokenizer cap
+    # Space-run contract matches {2,64} pre-tokenizer cap
     for n_spaces, expected_toks in EXPECTED_SPACE_TOKEN_COUNTS.items():
         ids = tok.encode(" " * n_spaces, add_special_tokens=False)
         assert len(ids) == expected_toks, (
@@ -234,6 +237,10 @@ def _read_prefix_bytes(path: Path, max_bytes: int) -> str:
             acc += len(line)
             if acc >= max_bytes:
                 break
+    if acc < max_bytes - 100_000:
+        raise ValueError(
+            f"Local pool {path.name} is undersized: got {acc:,} bytes, need ~{max_bytes:,}"
+        )
     return b"".join(chunks).decode("utf-8", errors="ignore")
 
 
@@ -295,54 +302,52 @@ def train(
         fs = HfFileSystem()
 
     actual_bytes: dict[str, int] = {}
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".txt", delete=False) as tmp:
-        mix_path = Path(tmp.name)
-        for lang, weight in WEIGHTS.items():
-            lang_budget = TOTAL_TRAIN_BYTES * weight
-            fw2_budget = round(lang_budget * FW2_FRACTION)
-            fwiki_budget = round(lang_budget * FWIKI_FRACTION)
-
-            for prefix, shards, budget in (
-                ("fw2", FW2_TRAIN_SHARDS, fw2_budget),
-                ("fwiki", FWIKI_TRAIN_SHARDS, fwiki_budget),
-            ):
-                key = f"{prefix}_{lang}"
-                if local_pools_dir is not None:
-                    text = _read_prefix_bytes(local_pools_dir / f"{key}.txt", budget)
-                else:
-                    print(f"Streaming [{key}] (~{budget / 1e6:.1f} MB)...", flush=True)
-                    text = _stream_parquet_text(fs, shards[lang], budget)
-                tmp.write(text)
-                if not text.endswith("\n"):
-                    tmp.write("\n")
-                actual_bytes[key] = len(text.encode("utf-8"))
-
-        seed_block = (" " * WHITESPACE_SEED_SPACES + "\n") * WHITESPACE_SEED_LINES
-        tmp.write(seed_block)
-        actual_bytes["whitespace_seed_bytes"] = len(seed_block.encode("utf-8"))
-
     with tempfile.TemporaryDirectory() as stage_root:
+        mix_path = Path(stage_root) / "train_mix.txt"
+        with mix_path.open("w", encoding="utf-8") as tmp:
+            for lang, weight in WEIGHTS.items():
+                lang_budget = TOTAL_TRAIN_BYTES * weight
+                fw2_budget = round(lang_budget * FW2_FRACTION)
+                fwiki_budget = round(lang_budget * FWIKI_FRACTION)
+
+                for prefix, shards, budget in (
+                    ("fw2", FW2_TRAIN_SHARDS, fw2_budget),
+                    ("fwiki", FWIKI_TRAIN_SHARDS, fwiki_budget),
+                ):
+                    key = f"{prefix}_{lang}"
+                    if local_pools_dir is not None:
+                        text = _read_prefix_bytes(local_pools_dir / f"{key}.txt", budget)
+                    else:
+                        print(f"Streaming [{key}] (~{budget / 1e6:.1f} MB)...", flush=True)
+                        text = _stream_parquet_text(fs, shards[lang], budget)
+                    tmp.write(text)
+                    if not text.endswith("\n"):
+                        tmp.write("\n")
+                    actual_bytes[key] = len(text.encode("utf-8"))
+
+            seed_block = (" " * WHITESPACE_SEED_SPACES + "\n") * WHITESPACE_SEED_LINES
+            tmp.write(seed_block)
+            actual_bytes["whitespace_seed_bytes"] = len(seed_block.encode("utf-8"))
+
         stage_dir = Path(stage_root) / out_dir.name
         stage_dir.mkdir(parents=True, exist_ok=True)
-        try:
-            tok = Tokenizer(models.BPE(unk_token="<|unk|>"))
-            tok.pre_tokenizer = pre_tokenizers.Sequence(
-                [
-                    pre_tokenizers.Split(Regex(BPE_PRETOKENIZE_REGEX), behavior="isolated"),
-                    pre_tokenizers.ByteLevel(add_prefix_space=False, use_regex=False),
-                ]
-            )
-            tok.decoder = decoders.ByteLevel()
-            trainer = trainers.BpeTrainer(
-                vocab_size=VOCAB_SIZE,
-                min_frequency=2,
-                special_tokens=SPECIAL_TOKENS,
-                initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
-                show_progress=False,
-            )
-            tok.train_from_iterator(_iter_safe_chunks(mix_path), trainer=trainer)
-        finally:
-            mix_path.unlink(missing_ok=True)
+        tok = Tokenizer(models.BPE(unk_token="<|unk|>"))
+        tok.pre_tokenizer = pre_tokenizers.Sequence(
+            [
+                pre_tokenizers.Split(Regex(BPE_PRETOKENIZE_REGEX), behavior="isolated"),
+                pre_tokenizers.ByteLevel(add_prefix_space=False, use_regex=False),
+            ]
+        )
+        tok.decoder = decoders.ByteLevel()
+        trainer = trainers.BpeTrainer(
+            vocab_size=VOCAB_SIZE,
+            min_frequency=2,
+            special_tokens=SPECIAL_TOKENS,
+            initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
+            show_progress=False,
+        )
+        tok.train_from_iterator(_iter_safe_chunks(mix_path), trainer=trainer)
+        mix_path.unlink(missing_ok=True)
 
         hf_tok = PreTrainedTokenizerFast(
             tokenizer_object=tok,
