@@ -9,6 +9,7 @@ Mejor marca histórica por persona. Cuenta el BPB ponderado del último checkpoi
 | # | Participante | Envío | BPB | Mejora frente al baseline | Estado |
 |---:|---|---|---:|---:|---|
 | 1 | [EduardGilM](https://github.com/EduardGilM) | [cauce-lexico](https://github.com/cervanteslabs/parametro-golfo/pull/48) | **1,0387** | +11,13 % | Sin verificar |
+| 2 | [AlejandroDopico2](https://github.com/AlejandroDopico2) | [loop-69m-k2-muon](https://github.com/cervanteslabs/parametro-golfo/pull/57) | **1,1142** | +4,67 % | Sin verificar |
 
 ## Todos los envíos
 
@@ -19,7 +20,9 @@ Mejor marca histórica por persona. Cuenta el BPB ponderado del último checkpoi
 | 3 | [cauce-pares](https://github.com/cervanteslabs/parametro-golfo/pull/47) | Sin verificar | **1,0626** | 0,9562 | 1,0606 | 1,1174 | 1,2229 | — | [Evaluación final](https://github.com/EduardGilM/parametro-golfo/releases/download/cauce-pares-s101/results_ck_100.json) | — | — | — |
 | 4 | [hnet](https://github.com/cervanteslabs/parametro-golfo/pull/36) | Sin verificar | **1,0698** | 0,9625 | 1,0689 | 1,1251 | 1,2299 | — | [Evaluación final](https://github.com/EduardGilM/parametro-golfo/releases/download/hnet-minigolfo-s101/results_ck_100.json) | — | — | — |
 | 5 | [cauce](https://github.com/cervanteslabs/parametro-golfo/pull/37) | Sin verificar | **1,0765** | 0,9688 | 1,0750 | 1,1316 | 1,2383 | — | [Evaluación final](https://github.com/EduardGilM/parametro-golfo/releases/download/cauce-minigolfo-s101/results_ck_100.json) | — | — | — |
-| 6 | [dpcnet-5to1](https://github.com/cervanteslabs/parametro-golfo/pull/41) | Sin verificar (1/5 cortes) | **1,1367** | 1,0185 | 1,1344 | 1,1995 | 1,3127 | — | [Evaluación final](https://github.com/EduardGilM/parametro-golfo/releases/download/dpcnet-5to1-minigolfo-s101/results_ck_100.json) | — | — | — |
+| 6 | [dory2](https://github.com/cervanteslabs/parametro-golfo/pull/54) | Sin verificar | **1,1039** | 0,9926 | 1,1010 | 1,1605 | 1,2730 | — | [Evaluación final](https://github.com/EduardGilM/parametro-golfo/releases/download/dory2-minigolfo-s101/results_ck_100.json) | — | — | — |
+| 7 | [loop-69m-k2-muon](https://github.com/cervanteslabs/parametro-golfo/pull/57) | Sin verificar | **1,1142** | 0,9991 | 1,1160 | 1,1705 | 1,2864 | -0,0545 | Transformer con loop de bloques centrales (2+4×2+2, 69,2M únicos / 97,5M ejecutados), RMSNorm, QK-Norm, SwiGLU y Muon nativo de PyTorch. | 69,2 M | 2,926e17 | [HF](https://huggingface.co/AlexDopico/minigolfo-loop-69m-k2-muon/tree/9aab621280322fd571c7138c57d06c2108be6758) |
+| 8 | [dpcnet-5to1](https://github.com/cervanteslabs/parametro-golfo/pull/41) | Sin verificar (1/5 cortes) | **1,1367** | 1,0185 | 1,1344 | 1,1995 | 1,3127 | — | [Evaluación final](https://github.com/EduardGilM/parametro-golfo/releases/download/dpcnet-5to1-minigolfo-s101/results_ck_100.json) | — | — | — |
 
 ## Referencia
 
