@@ -56,7 +56,7 @@ Usa una carpeta nueva por checkpoint. Si contiene varios resultados, pasa al agr
 
 ## Diagnósticos por lengua, fuente y longitud (issue #19)
 
-Herramientas que desagregan el BPB de una ejecución de lm-eval con `--log_samples` sin cambiar el examen ni la métrica oficial. Implementan los tres diagnósticos que pide el issue #19:
+Herramientas que desagregan el BPB de una ejecución de lm-eval con `--log_samples` sin cambiar el examen ni la métrica oficial. Implementan los tres diagnósticos que pide el issue #19. La validación de ejecuciones reutiliza las comprobaciones del agregador `bpb_ponderado.py` (prefijo, versión y n-samples), sin duplicarlas:
 
 - `tools/diagnostico_bpb.py`: valida la ejecución contra el manifiesto (versión, recuentos por lengua, `prefix_token_id=1`, rechazo de `--limit` y de `--samples` parciales) y calcula el BPB por lengua y por lengua×`source_set` (8 valores), la concentración de bits en los textos más largos, la sensibilidad al excluir los K textos más largos de cada lengua y, comparando dos ejecuciones, si cambia el ganador. Con `--docs-salida` genera un CSV por documento con id, fuente, bits y bytes.
 - `tools/bootstrap_pareado.py`: intervalos de confianza del 95 % con bootstrap **emparejado** por estrato (lengua×`source_set`): en cada réplica se remuestrean los documentos con reemplazo dentro de su estrato usando los mismos índices para ambos modelos, y el BPB de cada réplica es bits totales / bytes totales. Con una ejecución da los ICs del BPB; con dos, el delta A−B por lengua, por estrato y ponderado.

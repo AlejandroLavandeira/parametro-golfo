@@ -17,6 +17,8 @@ import math
 import re
 from pathlib import Path
 
+from bpb_ponderado import errores_validacion
+
 LANGS = ["es", "ca", "gl", "eu"]
 PESOS = {"es": 0.4, "ca": 0.2, "gl": 0.2, "eu": 0.2}
 CTX = 1000  # max_position_embeddings del baseline
@@ -228,50 +230,38 @@ def cargar_run(path):
     }
 
 
-def esperados_desde_manifiesto(repo):
-    """{lang: n_docs} del manifest.json del examen (v1.2: 159/117/138/186)."""
-    man = json.loads((Path(repo) / "evals" / "bpb_heldout" / "data" / "manifest.json").read_text(encoding="utf-8"))
-    return {l: man["languages"][l]["n_docs"] for l in LANGS}, man.get("version")
+def cargar_manifiesto(repo):
+    """Devuelve el manifest.json del examen congelado (dict completo)."""
+    return json.loads((Path(repo) / "evals" / "bpb_heldout" / "data" / "manifest.json").read_text(encoding="utf-8"))
 
 
-def validar_run(run, esperados=None, version_esperada=None, exigir_prefix=PREFIX_TOKEN_ID):
-    """Comprueba una ejecución contra el examen congelado (endurecido como pide #21/#12).
+def validar_run(run, frozen=None):
+    """Comprueba una ejecución contra el examen congelado.
+
+    Las comprobaciones sobre el results_*.json (estructura, --limit, prefix_token_id=1,
+    recuentos n-samples, versión de tarea y validez del BPB) son las del agregador oficial
+    bpb_ponderado.py, reutilizadas vía errores_validacion en vez de duplicadas; con
+    frozen=None se omiten las que dependen del manifiesto (n-samples y versión).
+    Además se comprueba la coherencia de las samples por documento.
 
     Devuelve (errores, avisos). Los errores invalidan la puntuación.
     """
     errores, avisos = [], []
+    errores.extend(errores_validacion(run["results"], frozen))
     docs = run["docs"]
     por_lang = {}
     for d in docs:
         por_lang.setdefault(d["lang"], []).append(d)
 
-    if run["limit"] is not None:
-        errores.append(f"ejecución parcial: config.limit={run['limit']} (issue #12/#21)")
     if run["samples_cfg"] is not None:
         avisos.append(f"config.samples presente: {run['samples_cfg']}")
 
-    ma = run["model_args"]
-    prefix = ma.get("prefix_token_id")
-    if exigir_prefix is not None:
-        if prefix is None:
-            errores.append("falta prefix_token_id en model_args: lm-eval antepondría <bos>=0 en vez de <eos>=1 (issue #13)")
-        elif str(prefix) != str(exigir_prefix):
-            errores.append(f"prefix_token_id={prefix}, se exige {exigir_prefix}")
-
-    if esperados:
+    if frozen is not None:
+        esperados = {l: frozen["languages"][l]["n_docs"] for l in LANGS}
         for lang in LANGS:
             n = len(por_lang.get(lang, []))
             if n != esperados.get(lang):
-                errores.append(f"{lang}: {n} documentos en samples, el examen v1.2 tiene {esperados.get(lang)}")
-        for task, ns in run["n_samples"].items():
-            lang = _task_a_lang(task)
-            if lang and lang in esperados:
-                if ns.get("effective") != esperados[lang] or ns.get("original") != esperados[lang]:
-                    errores.append(f"{task}: n-samples original={ns.get('original')} effective={ns.get('effective')}, esperado {esperados[lang]}")
-    if version_esperada:
-        v = run["results"].get("config", {}).get("task_version") or run["results"].get("versions", {})
-        avisos.append(f"versión de tarea en results: {v} (examen esperado {version_esperada}; verificar a mano)")
-
+                errores.append(f"{lang}: {n} documentos en samples, el examen tiene {esperados.get(lang)}")
     for lang in LANGS:
         if lang not in por_lang:
             errores.append(f"falta la lengua {lang} en las samples")

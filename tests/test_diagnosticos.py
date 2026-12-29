@@ -45,7 +45,8 @@ def cargar_docs_reales(repo):
 
 
 def escribir_run(directorio, docs, ll_por_doc, prefix="pretrained=/fake,prefix_token_id=1",
-                 limit=None, n_samples_override=None, nombre="results_2026-12-28T00-00-00.json"):
+                 limit=None, n_samples_override=None, version_tarea=1.2,
+                 nombre="results_2026-12-28T00-00-00.json"):
     """Escribe una ejecución sintética con formato lm-eval 0.4.13.
 
     ll_por_doc: dict id -> loglikelihood en nats.
@@ -83,7 +84,7 @@ def escribir_run(directorio, docs, ll_por_doc, prefix="pretrained=/fake,prefix_t
         "config": {"model_args": prefix, "limit": limit, "samples": None,
                    "tasks": [f"spanislm_bpb_{l}" for l in LANGS]},
         "results": results, "n-samples": n_samples,
-        "versions": {f"spanislm_bpb_{l}": 1.2 for l in LANGS},
+        "versions": {f"spanislm_bpb_{l}": version_tarea for l in LANGS},
     }
     (directorio / nombre).write_text(json.dumps(results_doc), encoding="utf-8")
     return results_doc
@@ -280,6 +281,16 @@ class TestDiagnosticoYBootstrap(unittest.TestCase):
         run = self.base / "runMalCount"
         escribir_run(run, self.docs, self.ll_a, n_samples_override={"es": 100})
         r = ejecutar("diagnostico_bpb.py", "--run", str(run), "--repo", str(self.repo))
+        self.assertNotEqual(r.returncode, 0)
+
+    def test_validacion_rechaza_version_incorrecta(self):
+        # como bpb_ponderado.py: la versión de tarea debe coincidir con el manifiesto
+        run = self.base / "runVersion11"
+        escribir_run(run, self.docs, self.ll_a, version_tarea=1.1)
+        r = ejecutar("diagnostico_bpb.py", "--run", str(run), "--repo", str(self.repo))
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("versión", r.stdout)
+        r = ejecutar("bootstrap_pareado.py", "--run-a", str(run), "--repo", str(self.repo))
         self.assertNotEqual(r.returncode, 0)
 
     def test_bootstrap_detecta_mejora_en_estrato(self):

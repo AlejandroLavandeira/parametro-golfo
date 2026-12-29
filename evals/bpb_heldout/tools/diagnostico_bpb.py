@@ -2,8 +2,9 @@
 """Diagnóstico de BPB por lengua y fuente sobre una ejecución de lm-eval (issue #19).
 
 A partir de la salida de lm-eval con --log_samples (results_*.json + samples_*.jsonl):
-  1. Valida la ejecución contra el examen congelado v1.2 (recuentos por lengua,
-     prefix_token_id=1, sin --limit/--samples parciales) — endurecido como piden #12/#21.
+  1. Valida la ejecución contra el examen congelado (recuentos por lengua,
+     prefix_token_id=1, versión de tarea, sin --limit/--samples parciales),
+     reutilizando las comprobaciones de bpb_ponderado.py en vez de duplicarlas.
   2. BPB por lengua (4 valores) y ponderado, cruzado con el results_*.json.
   3. BPB por lengua y source_set (8 valores: boletines_v0 / persus_v1), con bits y
      bytes totales de cada grupo.
@@ -28,7 +29,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from contexto_core import (LANGS, PESOS, bpb_por_grupo, cargar_run, esperados_desde_manifiesto,
+from contexto_core import (LANGS, PESOS, bpb_por_grupo, cargar_manifiesto, cargar_run,
                            ponderado, validar_run)
 
 
@@ -47,11 +48,10 @@ def main():
     if args.orden == "tokens" and not args.repo:
         ap.error("--orden tokens necesita --repo (para cargar el tokenizador oficial)")
 
-    esperados, version = (None, None)
+    frozen = cargar_manifiesto(args.repo) if args.repo else None
     tok = None
     byte_len = None
     if args.repo:
-        esperados, version = esperados_desde_manifiesto(args.repo)
         if args.orden == "tokens" or args.docs_salida:
             from tokenizers import Tokenizer
             from contexto_core import tabla_bytes_token
@@ -71,7 +71,7 @@ def main():
 
     run = cargar_run(args.run)
     enriquecer(run)
-    errores, avisos = validar_run(run, esperados, version)
+    errores, avisos = validar_run(run, frozen)
     print(f"== Validación de {args.run} ==")
     for e in errores:
         print(f"  ERROR: {e}")
@@ -81,7 +81,7 @@ def main():
         print("\nLa ejecución no es válida como puntuación oficial. Corrige o usa --sin-validar para solo diagnosticar.")
         sys.exit(1)
     if not errores:
-        print("  OK: recuentos, prefix_token_id y completitud correctos")
+        print("  OK: recuentos, prefix_token_id, versión y completitud correctos")
 
     out = {"run": args.run, "validacion": {"errores": errores, "avisos": avisos}}
 
@@ -165,7 +165,7 @@ def main():
     if args.comparar:
         run_b = cargar_run(args.comparar)
         enriquecer(run_b)
-        err_b, avi_b = validar_run(run_b, esperados, version)
+        err_b, avi_b = validar_run(run_b, frozen)
         if err_b:
             print(f"\nAVISO: la ejecución comparar tiene errores de validación: {err_b}")
         gb = bpb_por_grupo(run_b["docs"], lambda d: d["lang"])

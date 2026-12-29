@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from contexto_core import LANGS, PESOS, cargar_run, esperados_desde_manifiesto, ponderado, validar_run
+from contexto_core import LANGS, PESOS, cargar_manifiesto, cargar_run, ponderado, validar_run
 
 
 def percentil(xs, p):
@@ -49,9 +49,9 @@ def main():
     ap.add_argument("--sin-validar", action="store_true")
     args = ap.parse_args()
 
-    esperados, version = esperados_desde_manifiesto(args.repo) if args.repo else (None, None)
+    frozen = cargar_manifiesto(args.repo) if args.repo else None
     run_a = cargar_run(args.run_a)
-    ea, aa = validar_run(run_a, esperados, version)
+    ea, aa = validar_run(run_a, frozen)
     if ea and not args.sin_validar:
         print("ERRORES en --run-a:", *ea, sep="\n  ")
         sys.exit(1)
@@ -61,7 +61,7 @@ def main():
     docs_b = {}
     if args.run_b:
         run_b = cargar_run(args.run_b)
-        eb, ab = validar_run(run_b, esperados, version)
+        eb, ab = validar_run(run_b, frozen)
         if eb and not args.sin_validar:
             print("ERRORES en --run-b:", *eb, sep="\n  ")
             sys.exit(1)

@@ -27,6 +27,8 @@ Notas de fidelidad:
   - max_seq_len se resuelve como lm-eval: n_positions, luego max_position_embeddings,
     luego n_ctx (en el baseline, GPTNeoXConfig.max_position_embeddings=1000).
   - prefix_token_id=1 (<eos>) por defecto, como exige la guía (issue #13).
+  - El dtype se carga del checkpoint (torch_dtype="auto"), como lm-eval por defecto;
+    no se fuerza bf16 en GPU.
   - La codificación no añade tokens especiales (post_procesador null del tokenizador),
     igual que tok_encode de lm-eval con este tokenizador.
   - Los bytes de cada token se reconstruyen con la tabla ByteLevel (validado en los
@@ -75,7 +77,7 @@ def main():
     byte_len = tabla_bytes_token(tok)
 
     print(f"cargando modelo de {args.modelo} en {args.device} ...", flush=True)
-    model = AutoModelForCausalLM.from_pretrained(args.modelo, torch_dtype=torch.bfloat16 if args.device == "cuda" else torch.float32)
+    model = AutoModelForCausalLM.from_pretrained(args.modelo, torch_dtype="auto")
     model.to(args.device).eval()
     max_len = resolver_max_len(model.config)
     print(f"max_seq_len resuelto: {max_len} (baseline: {CTX}); prefix_token_id={args.prefix_token_id}")

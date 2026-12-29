@@ -6,8 +6,8 @@ Calcula, con scripts propios sobre los jsonl congelados:
   - longitudes en bytes y en tokens (tokenizer oficial spanislm-16k-baseline)
   - concentracion de bytes/tokens en los textos mas largos de cada lengua
   - cuantos documentos exceden 1.000 tokens y cuantas ventanas de eval
-    genera cada uno (replica del ventaneo de lm-eval 0.4.13 loglikelihood_rolling
-    con max_seq_len=1000, context_len=1, prefix_token_id=1)
+    genera cada uno (ventaneo de contexto_core.py, réplica de lm-eval 0.4.13
+    loglikelihood_rolling con max_seq_len=1000, context_len=1, prefix_token_id=1)
   - fraccion de tokens que caen en ventanas posteriores a la primera
     (los unicos que podrian beneficiarse de contexto > 1.000 tokens)
   - verificacion de los numeros del issue #19 (peso de Wikipedia y top-5 de gallego)
@@ -21,43 +21,15 @@ No modifica nada del repo.
 import argparse
 import json
 import math
+import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
 
 from tokenizers import Tokenizer
 
-LANGS = ["es", "ca", "gl", "eu"]
-PESOS = {"es": 0.4, "ca": 0.2, "gl": 0.2, "eu": 0.2}
-CTX = 1000  # max_position_embeddings del baseline; tamano de ventana de lm-eval
-
-
-def n_ventanas_lm_eval(n_tokens, max_seq_len=CTX, context_len=1):
-    """Replica exacta de get_rolling_token_windows + make_disjoint_window de
-    lm-eval 0.4.13 (lm_eval/utils.py) para loglikelihood_rolling.
-
-    Devuelve (n_ventanas, [ (ctx_len, pred_len), ... ]) por ventana.
-    """
-    if n_tokens == 0:
-        return 0, []
-    pred_len = max_seq_len - context_len + 1
-    windows = []
-    predicted = 0
-    first_seq_len = min(max_seq_len, n_tokens)
-    # primera ventana: input = [prefix] + tokens[:first_seq_len-1]; tras make_disjoint_window
-    # el contexto queda en [prefix] (1 token) y se predicen first_seq_len tokens
-    windows.append((1, first_seq_len))
-    predicted += first_seq_len
-    while predicted < n_tokens:
-        window_pred_len = min(n_tokens - predicted, pred_len)
-        window_end = predicted + window_pred_len
-        # contexto crudo: token_list[window_end-max_seq_len-1 : window_end-1]
-        raw_ctx_len = min(max_seq_len, window_end - 1)
-        # make_disjoint_window: a[:len(a)-(len(b)-1)]
-        ctx_len = raw_ctx_len - (window_pred_len - 1)
-        windows.append((ctx_len, window_pred_len))
-        predicted += window_pred_len
-    return len(windows), windows
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from contexto_core import CTX, LANGS, PESOS, resumen_ventanas
 
 
 def percentiles(xs, ps=(0.5, 0.9, 0.95, 0.99)):
@@ -92,7 +64,7 @@ def main():
             text = d["text"]
             b = len(text.encode("utf-8"))
             n_tok = len(tok.encode(text).ids)
-            nw, wins = n_ventanas_lm_eval(n_tok)
+            nw, wins = resumen_ventanas(n_tok)
             docs.append({
                 "id": d["id"], "lang": lang, "domain": d.get("domain"),
                 "source": d.get("source"), "source_set": d.get("source_set"),
