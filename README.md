@@ -68,7 +68,7 @@ En cada lengua, el 80 % es [FineWeb-2](https://huggingface.co/datasets/HuggingFa
 Evalúa un modelo causal de Hugging Face que use el [tokenizador oficial](tokenizer/spanislm-16k-baseline/README.md). Probado con Python 3.12, Linux y GPU NVIDIA.
 
 ```bash
-git clone https://github.com/QuijoteResearch/parametro-golfo.git
+git clone https://github.com/cervanteslabs/parametro-golfo.git
 cd parametro-golfo
 python3 -m venv .venv && . .venv/bin/activate
 python -m pip install 'lm_eval[hf]==0.4.13' 'transformers>=4.57,<5' 'datasets<4.5' torch
@@ -86,6 +86,8 @@ python evals/bpb_heldout/tools/bpb_ponderado.py resultados/NOMBRE
 Son 600 documentos de boletines oficiales (BOE, DOGC, DOG y BOPV) y artículos recientes de Wikipedia. No salen de FineWeb-2 ni de FineWiki, están congelados con sha256 y no se pueden usar para entrenar. Consulta la [guía de evaluación](evals/bpb_heldout/README.md) y el [manifiesto](evals/bpb_heldout/data/manifest.json).
 
 ## Baseline
+
+<img src="assets/banner.jpg" alt="Parámetro minigolfo, con don Quijote mirando un molino ante una luna en forma de pelota de golf" width="100%">
 
 Es el modelo de referencia que hay que mejorar. Las propuestas pueden usar otra arquitectura y otro entrenamiento dentro de las reglas.
 
@@ -126,7 +128,7 @@ El minigolfo de referencia queda en **1,1688 de BPB ponderado**. Estos son sus c
 - [ ] Puntuación de referencia del golfo
 - [ ] Pesos de los checkpoints de referencia
 - [x] [Filtrado de documentos por 13-gramas antes de construir los bloques](evals/bpb_heldout/README.md#repetir-la-comprobación-de-contaminación)
-- [ ] URL de cada artículo de Wikipedia del examen, para la atribución
+- [x] URL de cada artículo de Wikipedia del examen, para la atribución
 - [ ] Forma de contar los FLOPs en arquitecturas que no sean un Transformer denso
 
 ## Licencia y contribuciones

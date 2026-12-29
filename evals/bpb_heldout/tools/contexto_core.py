@@ -17,7 +17,7 @@ import math
 import re
 from pathlib import Path
 
-from bpb_ponderado import errores_validacion
+from bpb_ponderado import has_eos_prefix, validar_bpb
 
 LANGS = ["es", "ca", "gl", "eu"]
 PESOS = {"es": 0.4, "ca": 0.2, "gl": 0.2, "eu": 0.2}
@@ -238,16 +238,25 @@ def cargar_manifiesto(repo):
 def validar_run(run, frozen=None):
     """Comprueba una ejecución contra el examen congelado.
 
-    Las comprobaciones sobre el results_*.json (estructura, --limit, prefix_token_id=1,
-    recuentos n-samples, versión de tarea y validez del BPB) son las del agregador oficial
-    bpb_ponderado.py, reutilizadas vía errores_validacion en vez de duplicadas; con
-    frozen=None se omiten las que dependen del manifiesto (n-samples y versión).
-    Además se comprueba la coherencia de las samples por documento.
+    Las comprobaciones sobre el results_*.json son las del agregador oficial
+    bpb_ponderado.py, reutilizadas vía validar_bpb (y has_eos_prefix cuando no hay
+    manifiesto) en vez de duplicadas. Además se comprueba la coherencia de las
+    samples por documento.
 
     Devuelve (errores, avisos). Los errores invalidan la puntuación.
     """
     errores, avisos = [], []
-    errores.extend(errores_validacion(run["results"], frozen))
+    if frozen is not None:
+        try:
+            validar_bpb(run["results"], frozen)
+        except ValueError as exc:
+            errores.append(str(exc))
+    else:
+        config = run["results"].get("config", {})
+        if config.get("limit") is not None:
+            errores.append("Ejecución parcial (--limit). No es una puntuación.")
+        if not has_eos_prefix(config.get("model_args")):
+            errores.append("Se requiere prefix_token_id=1 en config.model_args. Repite la evaluación con ese prefijo.")
     docs = run["docs"]
     por_lang = {}
     for d in docs:

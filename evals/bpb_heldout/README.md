@@ -54,9 +54,18 @@ En documentos largos, [lm-eval 0.4.13](https://github.com/EleutherAI/lm-evaluati
 
 Usa una carpeta nueva por checkpoint. Si contiene varios resultados, pasa al agregador la ruta del JSON concreto. El agregador valida la versión y los recuentos `original` y `effective` de `n-samples` frente al manifiesto de las cuatro lenguas antes de aplicar los [pesos oficiales](../../README.md#reglas). Las pruebas parciales con `--limit` o `--samples` no sirven como puntuación.
 
+Para evaluar de una vez los cinco checkpoints (`ck_010` .. `ck_100`) de un entrenamiento en subcarpetas separadas, con verificación previa del tokenizador oficial, reanudación automática y resumen en `evolucion_bpb.json` y `tabla_bpb.md`:
+
+```bash
+python evals/bpb_heldout/tools/evaluar_ejecucion.py resultados/baseline/minigolfo/base-s101 \
+  --salida resultados/eval-base-s101
+```
+
+Admite `--dry-run` (muestra los comandos sin ejecutar), `--log-samples` (guarda y verifica los 4 JSONL de muestras por corte), `--forzar` (re-evalúa en carpeta temporal y sustituye solo si valida), `--model-args-extra` (lista blanca de opciones de ejecución como `dtype` o `trust_remote_code`) y `--solo-resumen` (valida salidas previas y regenera el resumen).
+
 ## Diagnósticos por lengua, fuente y longitud (issue #19)
 
-Herramientas que desagregan el BPB de una ejecución de lm-eval con `--log_samples` sin cambiar el examen ni la métrica oficial. Implementan los tres diagnósticos que pide el issue #19. La validación de ejecuciones reutiliza las comprobaciones del agregador `bpb_ponderado.py` (prefijo, versión y n-samples), sin duplicarlas:
+Herramientas que desagregan el BPB de una ejecución de lm-eval con `--log_samples` sin cambiar el examen ni la métrica oficial. Implementan los tres diagnósticos que pide el issue #19. La validación de ejecuciones reutiliza las comprobaciones del agregador `bpb_ponderado.py` (`validar_bpb`: prefijo, versión y n-samples), sin duplicarlas:
 
 - `tools/diagnostico_bpb.py`: valida la ejecución contra el manifiesto (versión, recuentos por lengua, `prefix_token_id=1`, rechazo de `--limit` y de `--samples` parciales) y calcula el BPB por lengua y por lengua×`source_set` (8 valores), la concentración de bits en los textos más largos, la sensibilidad al excluir los K textos más largos de cada lengua y, comparando dos ejecuciones, si cambia el ganador. Con `--docs-salida` genera un CSV por documento con id, fuente, bits y bytes.
 - `tools/bootstrap_pareado.py`: intervalos de confianza del 95 % con bootstrap **emparejado** por estrato (lengua×`source_set`): en cada réplica se remuestrean los documentos con reemplazo dentro de su estrato usando los mismos índices para ambos modelos, y el BPB de cada réplica es bits totales / bytes totales. Con una ejecución da los ICs del BPB; con dos, el delta A−B por lengua, por estrato y ponderado.
@@ -71,7 +80,7 @@ python evals/bpb_heldout/tools/bootstrap_pareado.py --run-a RUNA --repo . --json
 python evals/bpb_heldout/tools/diagnostico_bpb.py --run RUNA --comparar RUNB --repo . --excluir-top 5
 ```
 
-Las pruebas están en `tests/test_diagnosticos.py` y se ejecutan con `python -m unittest discover -s tests -v`. Usan ejecuciones sintéticas con el formato de lm-eval 0.4.13 sobre los metadatos reales de los 600 documentos: a fecha de hoy no hay checkpoints publicados (issue #22), así que los diagnósticos se han verificado con datos sintéticos, no con puntuaciones reales.
+Las pruebas están en `tests/test_diagnosticos.py` y se ejecutan con `python -m unittest discover -s tests -v`. Usan ejecuciones sintéticas con el formato de lm-eval 0.4.13 sobre los metadatos reales de los 600 documentos. Los cinco cortes del baseline están publicados en [`rubenfb23/parametro-golfo-baseline`](https://huggingface.co/rubenfb23/parametro-golfo-baseline) (issue #22), así que los diagnósticos se pueden ejecutar sobre pesos reales con los comandos de arriba.
 
 ## Repetir la comprobación de contaminación
 
@@ -92,4 +101,4 @@ Si falta alguna lengua, no hay texto válido para ella o el formato es incompati
 
 ## Licencias
 
-Los boletines oficiales son textos legales excluidos de propiedad intelectual (art. 13 TRLPI). Los textos de Wikipedia están bajo CC BY-SA 4.0, así que hay que citar la autoría y mantener la licencia si se redistribuyen.
+Los boletines oficiales son textos legales excluidos de propiedad intelectual (art. 13 TRLPI). Los textos de Wikipedia están bajo CC BY-SA 4.0, así que hay que citar la autoría y mantener la licencia si se redistribuyen. La URL de cada artículo, con el detalle de cómo cumplirla, está en [ATRIBUCION.md](ATRIBUCION.md); el fichero `data/atribucion_wikipedia.jsonl` se genera y verifica con `tools/attribution_wikipedia.py`.
