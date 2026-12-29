@@ -1,5 +1,6 @@
 """Lee exclusivamente datos públicos de PR de Minigolfo, sin ejecutar sus ramas."""
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -7,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from comun import CORTES, NOMBRE, PESOS, SEMANA, comprobar, puntuar
 from historico import REPO
@@ -49,10 +50,14 @@ def propuestas():
             yield pr
 
 
-def descargar(url):
-    # Sin token ni credenciales. Las URL se construyen aquí, nunca se toma una URL arbitraria.
+def descargar(url, token=None):
+    # Las URL se construyen aquí, nunca se toma una URL arbitraria. El token solo se usa con la API.
+    peticion = Request(url)
+    if token:
+        # La cabecera no se reenvía si la respuesta redirige.
+        peticion.add_unredirected_header("Authorization", f"Bearer {token}")
     try:
-        with urlopen(url, timeout=15) as respuesta:
+        with urlopen(peticion, timeout=15) as respuesta:
             datos = respuesta.read(2_000_001)
     except HTTPError as error:
         if error.code == 404:
@@ -61,6 +66,12 @@ def descargar(url):
     if len(datos) > 2_000_000:
         raise ValueError("JSON demasiado grande")
     return json.loads(datos)
+
+
+def publicaciones(repo):
+    # Sin token la API admite 60 consultas por hora, compartidas por IP, y en Actions no bastan.
+    url = f"https://api.github.com/repos/{repo}/releases?per_page=100"
+    return descargar(url, os.environ.get("GH_TOKEN")) or []
 
 
 def crudo(pr, ruta):
@@ -104,8 +115,7 @@ def fuentes(pr):
             re.search(r"(^|/)resumen[^/]*\.json$", r) for r in pr["rutas"]):
         # Una publicación puede terminar de subirse después de abrir la PR.
         repo = f"{login}/parametro-golfo"
-        releases = descargar(f"https://api.github.com/repos/{repo}/releases?per_page=100") or []
-        enlaces = [(repo, r["tag_name"]) for r in releases if r["target_commitish"] == pr["headRefOid"]
+        enlaces = [(repo, r["tag_name"]) for r in publicaciones(repo) if r["target_commitish"] == pr["headRefOid"]
                    and re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]{0,100}", r["tag_name"])]
     for repo, tag in list(dict.fromkeys(enlaces))[:3]:
         if repo.split("/")[1] in (".", ".."):

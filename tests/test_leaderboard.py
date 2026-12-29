@@ -1,3 +1,4 @@
+import io
 import json
 import shutil
 import subprocess
@@ -230,6 +231,13 @@ class PropuestasTest(unittest.TestCase):
         self.assertEqual(d["autores"], ["Ada"])
         self.assertAlmostEqual(d["ponderado"], self.base["ponderado"])
         self.assertNotIn("pr-88", self.resultados(body=url.replace("Ada", "Otra"), rutas=[]))
+
+    def test_la_consulta_de_publicaciones_usa_el_token_si_existe(self):
+        for entorno, esperado in (({"GH_TOKEN": "secreto"}, "Bearer secreto"), ({}, None)):
+            with patch.dict("os.environ", entorno, clear=True), \
+                    patch("propuestas.urlopen", return_value=io.BytesIO(b"[]")) as abrir:
+                self.assertEqual(propuestas.publicaciones("Ada/parametro-golfo"), [])
+            self.assertEqual(abrir.call_args[0][0].unredirected_hdrs.get("Authorization"), esperado)
 
     def test_envio_formal_en_rama_encadenada(self):
         carpeta = "leaderboard/envios/2026-S53/prueba"
