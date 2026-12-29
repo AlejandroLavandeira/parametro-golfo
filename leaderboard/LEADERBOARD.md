@@ -51,6 +51,7 @@ Mejor marca histórica por persona. Cuenta el BPB ponderado del último checkpoi
 | 26 | [normuon-101](https://github.com/cervanteslabs/parametro-golfo/pull/56) | Sin verificar | **1,1317** | 1,0132 | 1,1350 | 1,1926 | 1,3044 | -0,0371 | Compara NorMuon con QKV fusionada frente a AdamW en el mismo GPT denso. | 97,6 M | 2,929e17 | [HF](https://huggingface.co/maarcoscuesta18/parametro-golfo-minigolfo-normuon-101/tree/c4ba1478a1c5dfebd70a3e1448fd2ecb56453820) |
 | 27 | [dpcnet-5to1](https://github.com/cervanteslabs/parametro-golfo/pull/41) | Sin verificar (1/5 cortes) | **1,1367** | 1,0185 | 1,1344 | 1,1995 | 1,3127 | — | [Evaluación final](https://github.com/EduardGilM/parametro-golfo/releases/download/dpcnet-5to1-minigolfo-s101/results_ck_100.json) | — | — | — |
 | 28 | [dpcnet-5to1](https://github.com/cervanteslabs/parametro-golfo/pull/79) | Sin verificar (1/5 cortes) | **1,1367** | 1,0185 | 1,1344 | 1,1995 | 1,3127 | — | [Evaluación final](https://github.com/EduardGilM/parametro-golfo/releases/download/dpcnet-5to1-minigolfo-s101/results_ck_100.json) | — | — | — |
+| 29 | [dpcnet-5to1](https://github.com/cervanteslabs/parametro-golfo/pull/88) | Sin verificar (1/5 cortes) | **1,1367** | 1,0185 | 1,1344 | 1,1995 | 1,3127 | — | [Evaluación final](https://github.com/EduardGilM/parametro-golfo/releases/download/dpcnet-5to1-minigolfo-s101/results_ck_100.json) | — | — | — |
 
 ## Referencia
 
