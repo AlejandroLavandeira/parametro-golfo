@@ -54,6 +54,25 @@ En documentos largos, [lm-eval 0.4.13](https://github.com/EleutherAI/lm-evaluati
 
 Usa una carpeta nueva por checkpoint. Si contiene varios resultados, pasa al agregador la ruta del JSON concreto. El agregador valida la versión y los recuentos `original` y `effective` de `n-samples` frente al manifiesto de las cuatro lenguas antes de aplicar los [pesos oficiales](../../README.md#reglas). Las pruebas parciales con `--limit` o `--samples` no sirven como puntuación.
 
+## Diagnósticos por lengua, fuente y longitud (issue #19)
+
+Herramientas que desagregan el BPB de una ejecución de lm-eval con `--log_samples` sin cambiar el examen ni la métrica oficial. Implementan los tres diagnósticos que pide el issue #19:
+
+- `tools/diagnostico_bpb.py`: valida la ejecución contra el manifiesto (versión, recuentos por lengua, `prefix_token_id=1`, rechazo de `--limit` y de `--samples` parciales) y calcula el BPB por lengua y por lengua×`source_set` (8 valores), la concentración de bits en los textos más largos, la sensibilidad al excluir los K textos más largos de cada lengua y, comparando dos ejecuciones, si cambia el ganador. Con `--docs-salida` genera un CSV por documento con id, fuente, bits y bytes.
+- `tools/bootstrap_pareado.py`: intervalos de confianza del 95 % con bootstrap **emparejado** por estrato (lengua×`source_set`): en cada réplica se remuestrean los documentos con reemplazo dentro de su estrato usando los mismos índices para ambos modelos, y el BPB de cada réplica es bits totales / bytes totales. Con una ejecución da los ICs del BPB; con dos, el delta A−B por lengua, por estrato y ponderado.
+- `tools/analizar_examen.py`: estadísticas del examen congelado (documentos, bytes, tokens, concentración top-k, ventanas de eval) y verificación de los números del issue #19.
+- `tools/bpb_por_posicion.py`: BPB por posición dentro de la ventana, contexto efectivo e índice de ventana sobre un checkpoint. Necesita `torch` y `transformers>=4.57,<5`; el resto solo la biblioteca estándar y `tokenizers`.
+- `tools/contexto_core.py`: módulo común con el ventaneo (réplica literal de `get_rolling_token_windows` y `make_disjoint_window` de lm-eval 0.4.13, Apache-2.0, © EleutherAI), los bytes UTF-8 por token y la carga y validación de ejecuciones.
+
+```bash
+# desde la raíz del repo; RUNA y RUNB son salidas de lm-eval con --log_samples
+python evals/bpb_heldout/tools/diagnostico_bpb.py --run RUNA --repo . --docs-salida resultados/docs.csv --json resultados/diag.json
+python evals/bpb_heldout/tools/bootstrap_pareado.py --run-a RUNA --repo . --json resultados/boot.json
+python evals/bpb_heldout/tools/diagnostico_bpb.py --run RUNA --comparar RUNB --repo . --excluir-top 5
+```
+
+Las pruebas están en `tests/test_diagnosticos.py` y se ejecutan con `python -m unittest discover -s tests -v`. Usan ejecuciones sintéticas con el formato de lm-eval 0.4.13 sobre los metadatos reales de los 600 documentos: a fecha de hoy no hay checkpoints publicados (issue #22), así que los diagnósticos se han verificado con datos sintéticos, no con puntuaciones reales.
+
 ## Repetir la comprobación de contaminación
 
 El [constructor del dataset](https://huggingface.co/datasets/rubenfb23/parametro-golfo-train/blob/afaac338583a34e7437504a26f2bfb12f7424285/build.py#L157-L184) compara los documentos con la unión de los 13-gramas de las cuatro lenguas antes de empaquetarlos. El [manifiesto de entrenamiento](https://huggingface.co/datasets/rubenfb23/parametro-golfo-train/blob/afaac338583a34e7437504a26f2bfb12f7424285/manifest.json) registra 3.012 descartes por ese motivo.
