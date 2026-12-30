@@ -10,6 +10,8 @@ from bpb_ponderado import MANIFEST, PESOS, validar_bpb  # noqa: E402
 
 CORTES = ("ck_010", "ck_025", "ck_050", "ck_075", "ck_100")
 PRESUPUESTO = 3 * 10**17
+FILAS_MINIGOLFO = 500_000
+TOKENS_POR_FILA = 1000
 REVISION_DATOS = "afaac338583a34e7437504a26f2bfb12f7424285"
 PENDIENTE = "RELLENAR"
 SEMANA = re.compile(r"^\d{4}-S\d{2}$")
@@ -38,6 +40,12 @@ def url(x):
     return isinstance(x, str) and x.startswith("https://") and not set(x) & set(" <>()|\n")
 
 
+def datos_ampliados(d):
+    """Indica si un envío usó más filas distintas de las que permite Minigolfo."""
+    distintos = d.get("tokens", 0) - TOKENS_POR_FILA * d.get("filas_repetidas", 0)
+    return distintos > TOKENS_POR_FILA * FILAS_MINIGOLFO
+
+
 def comprobar(carpeta):
     """Devuelve el envío con sus puntuaciones o lanza ValueError con todos los fallos."""
     d = leer(carpeta / "envio.json")
@@ -56,6 +64,9 @@ def comprobar(carpeta):
     for campo in NUMEROS:
         if not es_numero(d.get(campo)):
             fallos.append(f"`{campo}` debe ser un número")
+    repetidas = d.get("filas_repetidas", 0)
+    if not es_numero(repetidas) or (es_numero(d.get("tokens")) and TOKENS_POR_FILA * repetidas > d["tokens"]):
+        fallos.append("`filas_repetidas` debe ser un número de filas entre 0 y tokens / 1000")
     for campo in ("autores", "cambios"):
         x = d.get(campo)
         if not isinstance(x, list) or not x or not all(isinstance(v, str) and v and PENDIENTE not in v for v in x):

@@ -58,6 +58,10 @@ class LeaderboardTest(unittest.TestCase):
         self.cambiar(flops=10**17)
         self.falla("menores que")
 
+    def test_filas_repetidas_no_pueden_superar_las_leidas(self):
+        self.cambiar(filas_repetidas=10**9)
+        self.falla("filas_repetidas")
+
     def test_evaluacion_parcial(self):
         ruta = self.envio / "bpb" / "ck_100.json"
         d = json.loads(ruta.read_text(encoding="utf-8"))
@@ -168,6 +172,17 @@ class HistoricoTest(unittest.TestCase):
                 self.assertEqual(imagen.format, "PNG")
                 imagen.verify()
             return mensaje
+
+    def test_datos_ampliados_visibles_pero_fuera_del_ranking(self):
+        self.agregar("2026-S53/largo", ["Ada"], 1.00, 41)
+        self.agregar("2026-S53/corto", ["Ada"], 1.10, 42)
+        self.envios["2026-S53/largo"]["tokens"] = 900_000_000
+        self.assertEqual([d["pr"] for _, _, d in generar.clasificacion(self.envios)], [42])
+        texto = generar.generar(self.envios, set())
+        self.assertIn("/pull/41) | Datos ampliados |", texto)
+        # Con las filas de más declaradas como repetidas vuelve a contar.
+        self.envios["2026-S53/largo"]["filas_repetidas"] = 400_000
+        self.assertEqual([d["pr"] for _, _, d in generar.clasificacion(self.envios)], [41])
 
     def test_discord_acota_el_mensaje_y_enlaza_el_historico(self):
         for i in range(25):
