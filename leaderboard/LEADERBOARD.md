@@ -102,6 +102,8 @@ Mejor marca histórica por persona. Cuenta el BPB ponderado del último checkpoi
 | 69 | [dpcnet-5to1](https://github.com/cervanteslabs/parametro-golfo/pull/41) | Sin verificar (1/5 cortes) | **1,1367** | 1,0185 | 1,1344 | 1,1995 | 1,3127 | — | [Evaluación final](https://github.com/EduardGilM/parametro-golfo/releases/download/dpcnet-5to1-minigolfo-s101/results_ck_100.json) | — | — | — |
 | 70 | [dpcnet-5to1](https://github.com/cervanteslabs/parametro-golfo/pull/79) | Sin verificar (1/5 cortes) | **1,1367** | 1,0185 | 1,1344 | 1,1995 | 1,3127 | — | [Evaluación final](https://github.com/EduardGilM/parametro-golfo/releases/download/dpcnet-5to1-minigolfo-s101/results_ck_100.json) | — | — | — |
 | 71 | [dpcnet-5to1](https://github.com/cervanteslabs/parametro-golfo/pull/88) | Sin verificar (1/5 cortes) | **1,1367** | 1,0185 | 1,1344 | 1,1995 | 1,3127 | — | [Evaluación final](https://github.com/EduardGilM/parametro-golfo/releases/download/dpcnet-5to1-minigolfo-s101/results_ck_100.json) | — | — | — |
+| 72 | [PR 145](https://github.com/cervanteslabs/parametro-golfo/pull/145) | Sin verificar | **1,2028** | 1,0768 | 1,2082 | 1,2655 | 1,3866 | — | [Evaluación final](https://raw.githubusercontent.com/cervanteslabs/parametro-golfo/7fb01a1aab7fa4e23910016273176a1454360a41/experimentos/exp03_ternarios_h3/s101_a0b_ste_wsd/results_ck_100.json) | — | — | — |
+| 73 | [PR 144](https://github.com/cervanteslabs/parametro-golfo/pull/144) | Sin verificar | **1,2403** | 1,1093 | 1,2477 | 1,3060 | 1,4293 | — | [Evaluación final](https://raw.githubusercontent.com/cervanteslabs/parametro-golfo/c09b1e2e027c8d0c4d29919a801e3b246f83b8dc/experimentos/exp03_ternarios_h3/s101_a0_ste_cosine/results_ck_100.json) | — | — | — |
 
 ## Referencia
 
