@@ -82,4 +82,4 @@ lm_eval --model hf --model_args pretrained=RUTA_DEL_MODELO,prefix_token_id=1 \
 
 ## Probar otra arquitectura
 
-Cambia `model.py` y la exportación `save_hf` de `train.py`. Los datos, su orden, el tokenizador y el presupuesto de FLOPs no cambian.
+Cambia `model.py` y la exportación `save_hf` de `train.py`. Mantén la [ventana de contexto](../README.md#reglas) en 1.000 tokens al entrenar y al evaluar. Los datos, su orden, el tokenizador y el presupuesto de FLOPs no cambian.

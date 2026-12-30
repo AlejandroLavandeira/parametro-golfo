@@ -69,7 +69,7 @@ python evals/bpb_heldout/tools/bpb_ponderado.py resultados/NOMBRE
 
 Usa una carpeta de salida nueva por checkpoint. Para probar que todo carga, añade `--limit 2` al primer comando y usa otra carpeta de salida. El agregador exige `prefix_token_id=1` en `config.model_args` y rechaza las ejecuciones con `--limit` y los subconjuntos de `--samples` con recuentos incompletos.
 
-lm-eval puntúa cada token una sola vez. En documentos largos, reutiliza tokens anteriores como contexto si la última ventana queda incompleta. Con ventanas de 1.000 tokens, como en el baseline, se reutiliza contexto en 419 de los 600 documentos de la v1.2.
+lm-eval puntúa cada token una sola vez. En documentos largos, reutiliza tokens anteriores como contexto si la última ventana queda incompleta. Con la ventana fija de 1.000 tokens, esto ocurre en 419 de los 600 documentos de la v1.2.
 
 ## Qué se puede cambiar
 
@@ -79,6 +79,7 @@ Permanecen fijos:
 
 - El tokenizador.
 - Los datos de entrenamiento y su orden.
+- La ventana de contexto de 1.000 tokens en el entrenamiento y la evaluación.
 - El examen, sus tareas y los pesos 0,4/0,2/0,2/0,2.
 - El presupuesto y los checkpoints.
 

@@ -41,6 +41,8 @@ bpb_eu.jsonl  d6a202641068d091a871a7a8447bbac744c021c017a72e870c5f2be5ed340e69
 
 Las tareas de `tasks/` son para lm-evaluation-harness (probado con la 0.4.13). Calculan BPB por lengua con `loglikelihood_rolling`, sin few-shot y sin plantilla de chat.
 
+Comprueba que la [ventana de contexto](../../README.md#reglas) de cada checkpoint sea de **1.000 tokens** (`max_position_embeddings=1000` en el baseline). Cambiarla altera el contexto disponible al puntuar documentos largos y hace que el BPB deje de ser comparable.
+
 ```bash
 lm_eval --model hf --model_args pretrained=RUTA_DEL_MODELO,prefix_token_id=1 \
   --tasks spanislm_bpb_heldout --include_path evals/bpb_heldout/tasks \
@@ -50,7 +52,7 @@ python evals/bpb_heldout/tools/bpb_ponderado.py resultados/NOMBRE
 
 Con el tokenizador oficial, `prefix_token_id=1` antepone `<eos>` a cada documento, igual que en la [referencia](../../baseline/README.md#resultados-del-minigolfo). Si se omite, el adaptador de Hugging Face de lm-eval 0.4.13 utiliza `<bos>` (0). El agregador rechaza el resultado si falta el prefijo en `config.model_args` del JSON o si su valor es distinto de 1. En ese caso, repite la evaluación con el comando anterior.
 
-En documentos largos, [lm-eval 0.4.13](https://github.com/EleutherAI/lm-evaluation-harness/blob/v0.4.13/lm_eval/utils.py#L335-L383) puntúa cada token una sola vez. Por ejemplo, en un documento de 1.200 tokens, el baseline puntúa los primeros 1.000 en la primera ventana. La segunda reutiliza parte de la primera como contexto y solo puntúa los 200 tokens restantes.
+En documentos largos, [lm-eval 0.4.13](https://github.com/EleutherAI/lm-evaluation-harness/blob/v0.4.13/lm_eval/utils.py#L335-L383) puntúa cada token una sola vez. Por ejemplo, en un documento de 1.200 tokens, la primera ventana cubre los primeros 1.000. La segunda reutiliza parte de la primera como contexto y solo puntúa los 200 tokens restantes.
 
 Usa una carpeta nueva por checkpoint. Si contiene varios resultados, pasa al agregador la ruta del JSON concreto. El agregador valida la versión y los recuentos `original` y `effective` de `n-samples` frente al manifiesto de las cuatro lenguas antes de aplicar los [pesos oficiales](../../README.md#reglas). Las pruebas parciales con `--limit` o `--samples` no sirven como puntuación.
 
