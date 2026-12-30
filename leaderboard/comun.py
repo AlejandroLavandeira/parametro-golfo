@@ -10,6 +10,7 @@ from bpb_ponderado import MANIFEST, PESOS, validar_bpb  # noqa: E402
 
 CORTES = ("ck_010", "ck_025", "ck_050", "ck_075", "ck_100")
 PRESUPUESTO = 3 * 10**17
+VENTANA = 1000
 FILAS_MINIGOLFO = 500_000
 TOKENS_POR_FILA = 1000
 REVISION_DATOS = "afaac338583a34e7437504a26f2bfb12f7424285"
@@ -29,7 +30,13 @@ def leer(ruta):
 
 def puntuar(resultado):
     """BPB de cada lengua, con las mismas comprobaciones que la puntuación oficial."""
-    return validar_bpb(resultado, leer(MANIFEST))
+    puntos = validar_bpb(resultado, leer(MANIFEST))
+    # No todos los JSON registran la ventana. Los que no cumplen y no la registran van en excluidos.json.
+    args = (resultado.get("config") or {}).get("model_args")
+    for ventana in (resultado.get("max_length"), args.get("max_length") if isinstance(args, dict) else None):
+        if ventana is not None and str(ventana) != str(VENTANA):
+            raise ValueError(f"se evaluó con una ventana de {ventana} tokens y la regla fija {VENTANA}")
+    return puntos
 
 
 def es_numero(x):

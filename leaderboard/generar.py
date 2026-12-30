@@ -39,6 +39,12 @@ def celda(texto, largo=160):
     return texto.replace("@", "@​")
 
 
+def cumplen_reglas(envios):
+    """Quita los envíos que el equipo ha apuntado en excluidos.json por incumplir las reglas."""
+    excluidos = json.loads((RAIZ / "excluidos.json").read_text(encoding="utf-8"))
+    return {k: d for k, d in envios.items() if str(d.get("pr")) not in excluidos}
+
+
 def cargar():
     envios, fallos = {}, []
     carpetas = sorted((RAIZ / "envios").glob("*/*")) + sorted((RAIZ / "referencia").glob("*"))
@@ -140,7 +146,7 @@ def main():
     envios, fallos = cargar()
     if fallos:
         sys.exit("No se genera la tabla.\n" + "\n".join(fallos))
-    envios = incorporar(aceptados(envios), propuestas())
+    envios = cumplen_reglas(incorporar(aceptados(envios), propuestas()))
     for d in envios.values():
         if not d["referencia"]:
             print(id_marca(d))
