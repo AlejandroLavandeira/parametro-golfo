@@ -1492,5 +1492,14 @@
     "public": 0.9456221093504794,
     "repo": "AlexDopico/minigolfo-alberti-v4-moe128g-ep163-ns5",
     "rev": "bb289600d5ea1c8580c9c15672bee2374875ef68"
+  },
+  {
+    "pr": 333,
+    "authors": [
+      "alejandrodopico2"
+    ],
+    "public": 0.9552804712635294,
+    "repo": "AlexDopico/minigolfo-alberti-v4-loop18-moe128g",
+    "rev": "43be2cb23bb9655f834a2336392882a97cefab5a"
   }
 ]
