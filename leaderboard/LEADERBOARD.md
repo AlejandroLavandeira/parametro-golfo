@@ -261,8 +261,8 @@ Mejor marca histórica por persona. Cuenta el BPB ponderado del último checkpoi
 |---|---|
 | [#342](https://github.com/cervanteslabs/parametro-golfo/pull/342) | Próximo corte |
 | [#339](https://github.com/cervanteslabs/parametro-golfo/pull/339) | En cola |
-| [#337](https://github.com/cervanteslabs/parametro-golfo/pull/337) | En cola |
-| [#335](https://github.com/cervanteslabs/parametro-golfo/pull/335) | Evaluando |
+| [#337](https://github.com/cervanteslabs/parametro-golfo/pull/337) | Evaluando |
+| [#335](https://github.com/cervanteslabs/parametro-golfo/pull/335) | En cola |
 | [#333](https://github.com/cervanteslabs/parametro-golfo/pull/333) | En cola |
 | [#332](https://github.com/cervanteslabs/parametro-golfo/pull/332) | En cola |
 | [#331](https://github.com/cervanteslabs/parametro-golfo/pull/331) | En cola |
@@ -382,10 +382,10 @@ Mejor marca histórica por persona. Cuenta el BPB ponderado del último checkpoi
 | [#73](https://github.com/cervanteslabs/parametro-golfo/pull/73) | Evaluado, pendiente de publicación |
 | [#72](https://github.com/cervanteslabs/parametro-golfo/pull/72) | En cola |
 | [#69](https://github.com/cervanteslabs/parametro-golfo/pull/69) | Evaluado, pendiente de publicación |
-| [#67](https://github.com/cervanteslabs/parametro-golfo/pull/67) | Evaluando |
-| [#65](https://github.com/cervanteslabs/parametro-golfo/pull/65) | Evaluando |
+| [#67](https://github.com/cervanteslabs/parametro-golfo/pull/67) | Evaluado, pendiente de publicación |
+| [#65](https://github.com/cervanteslabs/parametro-golfo/pull/65) | Evaluado, pendiente de publicación |
 | [#63](https://github.com/cervanteslabs/parametro-golfo/pull/63) | En cola |
 | [#57](https://github.com/cervanteslabs/parametro-golfo/pull/57) | Evaluado, pendiente de publicación |
-| [#56](https://github.com/cervanteslabs/parametro-golfo/pull/56) | En cola |
+| [#56](https://github.com/cervanteslabs/parametro-golfo/pull/56) | Evaluado, pendiente de publicación |
 
 </details>
