@@ -258,8 +258,8 @@ Mejor marca histórica por persona. Cuenta el BPB ponderado del último checkpoi
 
 | PR | Estado |
 |---|---|
-| [#337](https://github.com/cervanteslabs/parametro-golfo/pull/337) | Próximo corte |
-| [#335](https://github.com/cervanteslabs/parametro-golfo/pull/335) | Próximo corte |
+| [#337](https://github.com/cervanteslabs/parametro-golfo/pull/337) | En revisión |
+| [#335](https://github.com/cervanteslabs/parametro-golfo/pull/335) | En revisión |
 | [#333](https://github.com/cervanteslabs/parametro-golfo/pull/333) | En revisión |
 | [#332](https://github.com/cervanteslabs/parametro-golfo/pull/332) | En revisión |
 | [#331](https://github.com/cervanteslabs/parametro-golfo/pull/331) | En revisión |
