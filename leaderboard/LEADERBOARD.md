@@ -242,10 +242,12 @@ Mejor marca histórica por persona. Cuenta el BPB ponderado del último checkpoi
 
 40 % del BPB público y 60 % del reservado. Menos es mejor. Solo se comparan propuestas con ambas notas. [Reglas del piloto](README.md#piloto-4060).
 
-Todavía no hay propuestas con ambas notas.
+| # | Participante | PR | Público | Reservado | Total |
+|---:|---|---|---:|---:|---:|
+| 1 | marc-1212 | [#282](https://github.com/cervanteslabs/parametro-golfo/pull/282) | 1,1309 | 1,2274 | **1,1888** |
 
 <details>
-<summary>Pendientes (164)</summary>
+<summary>Pendientes (163)</summary>
 
 | PR | Estado |
 |---|---|
@@ -271,7 +273,6 @@ Todavía no hay propuestas con ambas notas.
 | [#287](https://github.com/cervanteslabs/parametro-golfo/pull/287) | En revisión |
 | [#286](https://github.com/cervanteslabs/parametro-golfo/pull/286) | En revisión |
 | [#284](https://github.com/cervanteslabs/parametro-golfo/pull/284) | En revisión |
-| [#282](https://github.com/cervanteslabs/parametro-golfo/pull/282) | Evaluando |
 | [#281](https://github.com/cervanteslabs/parametro-golfo/pull/281) | En revisión |
 | [#278](https://github.com/cervanteslabs/parametro-golfo/pull/278) | Faltan pesos |
 | [#277](https://github.com/cervanteslabs/parametro-golfo/pull/277) | En revisión |
@@ -336,7 +337,7 @@ Todavía no hay propuestas con ambas notas.
 | [#179](https://github.com/cervanteslabs/parametro-golfo/pull/179) | Faltan pesos |
 | [#178](https://github.com/cervanteslabs/parametro-golfo/pull/178) | Faltan pesos |
 | [#177](https://github.com/cervanteslabs/parametro-golfo/pull/177) | Faltan pesos |
-| [#176](https://github.com/cervanteslabs/parametro-golfo/pull/176) | En cola |
+| [#176](https://github.com/cervanteslabs/parametro-golfo/pull/176) | Evaluando |
 | [#174](https://github.com/cervanteslabs/parametro-golfo/pull/174) | Faltan pesos |
 | [#173](https://github.com/cervanteslabs/parametro-golfo/pull/173) | Faltan pesos |
 | [#172](https://github.com/cervanteslabs/parametro-golfo/pull/172) | Faltan pesos |
