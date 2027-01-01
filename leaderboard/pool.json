@@ -1222,5 +1222,14 @@
     "public": 0.9268097925677806,
     "repo": "neorichi/minigolfo-ultragolfo-v9-fin-texto",
     "rev": "17a43bf55094411cd04e40b3892d770612c12bf0"
+  },
+  {
+    "pr": 358,
+    "authors": [
+      "maarcoscuesta18"
+    ],
+    "public": 0.9674337386622428,
+    "repo": "maarcoscuesta18/parametro-golfo-minigolfo-qwen-mini-moe-v54-s101",
+    "rev": "e52125e2f9ff3f2c079c6cd286b20f0d3d7bde99"
   }
 ]
