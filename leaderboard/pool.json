@@ -1474,5 +1474,14 @@
     "public": 0.9338709332082781,
     "repo": "Greg3001/minigolfo-llull-v6-s102",
     "rev": "1acbd6fea46a6f03554872c79c8868ab9dbe4614"
+  },
+  {
+    "pr": 330,
+    "authors": [
+      "neorichi"
+    ],
+    "public": 0.9358141744113619,
+    "repo": null,
+    "rev": null
   }
 ]
