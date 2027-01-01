@@ -2,7 +2,7 @@
 
 Implementación mínima y autocontenida en PyTorch estándar que reproduce la arquitectura `LexicalCopyMoE` Gen-8 (`gen8_m2_clean_full_s101`) más la memoria exacta de corpus post-entrenamiento (`gen8_m2_clean_mem_s101`):
 
-- **Base Gen-8:** `LexicalCopyMoEForCausalLM` (`16L`, `d=448`, `GQA 6/2`, `hd=64`, MoE-128 top-6 `h=144` + 1 experto compartido con puerta `h=448`, `Spline-KAN7`, `lex_v6` 9 tablas coprimas 96d + `PLE` r=48, `Engram` capas 5/11/15, `MorphEmb` 48d, `LagEmb`, `XSA`, `ROSA-0`/`ROSA-mid`, `CanonConv` k=8, skips `U-Net`, `ReadoutSkip`, copia multicapa 4 cabezas y rama de sufijos `v5_dirichlet`), entrenada con CE uniforme (sin `wiki_boost`).
+- **Base Gen-8:** `LexicalCopyMoEForCausalLM` (`16L`, `d=448`, `GQA 6/2`, `hd=64`, MoE-128 top-6 `h=144` + 1 experto compartido con puerta `h=448`, `Spline-KAN7`, `lex_v6` 9 tablas coprimas 96d + `PLE` r=48, `Engram` capas 5/11/15, `MorphEmb` 48d, `LagEmb`, `XSA`, `ROSA-0`/`ROSA-mid`, `CanonConv` k=8, skips `U-Net`, `ReadoutSkip`, copia multicapa 4 cabezas y rama de sufijos `v5_dirichlet`), entrenada con CE uniforme (sin `wiki_boost`), calendario `dropout_schedule = epoch_taper` (`lex`/`engram` `0,08 → 0,12 → 0,03`, `resid` `0,02 → 0,03 → 0,00`) y `NorMuon` (`NS=5`, `lr=0,016`, `wd=0,02`) tanto en tronco como en los 128 expertos.
 - **Memoria exacta de corpus post-training (`corpus_memory.py`, `fit_corpus_memory.py`):**
   - Interpolación de pesos en `ck_100`: `0,90 · ck_100 + 0,10 · ck_075` (seleccionada estrictamente en `eval_val_clean.npz`).
   - Tablas exactas de prefijo por corte (órdenes `3, 4, 5, 6, 7, 10, 16`, `min_counts = {3:5, 4:5, 5:4, 6:4, 7:3, 10:2, 16:2}`, `top_ks = (12, 8, 6, 4, 4, 2, 2)`, descuento `0,5`, sin cruzar `<eos>`).

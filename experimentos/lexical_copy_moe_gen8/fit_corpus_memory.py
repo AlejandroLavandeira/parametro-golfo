@@ -1213,3 +1213,30 @@ def run_ablate_and_export(
     if commit_fn is not None:
         commit_fn()
     return summary
+
+
+def main(argv: list[str] | None = None) -> None:
+    import argparse
+
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--base-run-dir", type=Path, required=True, help="Carpeta del run base con ckpt_* y run_metrics.json")
+    ap.add_argument("--tables-dir", type=Path, required=True, help="Carpeta con tables_*.safetensors y bpe_mask_*.npy")
+    ap.add_argument("--out-run-dir", type=Path, required=True, help="Carpeta de salida para checkpoints aumentados")
+    ap.add_argument("--train-npy", type=Path, required=True, help="Array .npy de filas de entrenamiento (500k x 1001)")
+    ap.add_argument("--val-npz", type=Path, required=True, help="Archivo eval_val_clean.npz (verificado por SHA-256)")
+    ap.add_argument("--device", type=str, default="cuda", help="Dispositivo PyTorch (default: cuda)")
+    args = ap.parse_args(argv)
+
+    summary = run_ablate_and_export(
+        base_run_dir=args.base_run_dir,
+        tables_dir=args.tables_dir,
+        out_run_dir=args.out_run_dir,
+        train_npy=args.train_npy,
+        val_npz=args.val_npz,
+        device=args.device,
+    )
+    print(json.dumps(summary.get("ablation_ck100", {}).get("winner", {}), indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
