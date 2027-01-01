@@ -269,7 +269,7 @@ Todavía no hay propuestas con ambas notas.
 | [#287](https://github.com/cervanteslabs/parametro-golfo/pull/287) | En revisión |
 | [#286](https://github.com/cervanteslabs/parametro-golfo/pull/286) | En revisión |
 | [#284](https://github.com/cervanteslabs/parametro-golfo/pull/284) | En revisión |
-| [#282](https://github.com/cervanteslabs/parametro-golfo/pull/282) | En cola |
+| [#282](https://github.com/cervanteslabs/parametro-golfo/pull/282) | Evaluando |
 | [#281](https://github.com/cervanteslabs/parametro-golfo/pull/281) | En revisión |
 | [#278](https://github.com/cervanteslabs/parametro-golfo/pull/278) | Faltan pesos |
 | [#277](https://github.com/cervanteslabs/parametro-golfo/pull/277) | En revisión |
