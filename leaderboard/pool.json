@@ -1159,5 +1159,14 @@
     "public": 0.9338130495616668,
     "repo": "rubenfb23/bretema-v12e-minigolfo-s102",
     "rev": "689701917e3b462b7cd1d8ec4c48c26f5f25bb9a"
+  },
+  {
+    "pr": 342,
+    "authors": [
+      "rubenfb23"
+    ],
+    "public": 0.9313125058963346,
+    "repo": "rubenfb23/bretema-v13a-minigolfo-s101",
+    "rev": "c4f0a5b067b5102bad52c47cfda95ad5b4355e80"
   }
 ]
