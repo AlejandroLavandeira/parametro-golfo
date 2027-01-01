@@ -1476,12 +1476,12 @@
     "rev": "1acbd6fea46a6f03554872c79c8868ab9dbe4614"
   },
   {
-    "pr": 330,
+    "pr": 331,
     "authors": [
       "neorichi"
     ],
     "public": 0.9358141744113619,
-    "repo": null,
-    "rev": null
+    "repo": "neorichi/minigolfo-picaro-v8-frases-rutas6",
+    "rev": "c7b34ceed3d2d5690b54d2123ad9477559407cb6"
   }
 ]
