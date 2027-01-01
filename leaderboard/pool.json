@@ -1213,5 +1213,14 @@
     "public": 0.9308285665030303,
     "repo": "neorichi/minigolfo-golfo-ultra-fin-texto",
     "rev": "200f4ef4ffad5fb6c7b2c2df42e54e2b33a7aa2f"
+  },
+  {
+    "pr": 356,
+    "authors": [
+      "neorichi"
+    ],
+    "public": 0.9268097925677806,
+    "repo": "neorichi/minigolfo-ultragolfo-v9-fin-texto",
+    "rev": "17a43bf55094411cd04e40b3892d770612c12bf0"
   }
 ]
