@@ -1512,12 +1512,12 @@
     "rev": "0605821d746e659a976eab897a96a9699d34849a"
   },
   {
-    "pr": 336,
+    "pr": 337,
     "authors": [
       "neorichi"
     ],
     "public": 0.9339441648662814,
-    "repo": null,
-    "rev": null
+    "repo": "neorichi/minigolfo-marea-f-rutas6",
+    "rev": "53db605cc8925cf8ba79ddc910a6c2ba7571f310"
   }
 ]
