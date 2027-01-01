@@ -1186,5 +1186,14 @@
     "public": 0.927032058808406,
     "repo": "Iker/UltraGolfo-v9",
     "rev": "f003b871168cd37eb29661634ef011f84589d396"
+  },
+  {
+    "pr": 350,
+    "authors": [
+      "ikergarcia1996"
+    ],
+    "public": 0.9328951562161187,
+    "repo": "Iker/UltraGolfo-v9-Clean",
+    "rev": "87daa98c94bdf98e199877f6035973de21e266da"
   }
 ]
