@@ -236,3 +236,7 @@ Mejor marca histórica por persona. Cuenta el BPB ponderado del último checkpoi
 | # | Envío | Estado | BPB | ES | CA | GL | EU | Δ base | Qué aporta | Parámetros | FLOPs | Pesos |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---|
 | — | [baseline](referencia/baseline/envio.json) (referencia) | — | **1,1688** | 1,0491 | 1,1735 | 1,2297 | 1,3424 | — | Modelo de referencia, un GPT denso de 12 capas | 97,6 M | 2,929e17 | [HF](https://huggingface.co/rubenfb23/parametro-golfo-baseline/tree/c189f59ea71dba6ea6024bca417bad80d575182a) |
+
+## Piloto 40/60
+
+Resultados temporalmente no disponibles.

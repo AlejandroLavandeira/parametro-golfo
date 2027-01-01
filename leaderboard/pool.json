@@ -1,0 +1,1469 @@
+[
+  {
+    "pr": 36,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.0697911427453155,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 37,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.0764935027918459,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 41,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.1366928131619445,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 44,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.0461048053088624,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 47,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.0626499038218162,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 48,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.0386759258354596,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 54,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.1039365435446986,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 56,
+    "authors": [
+      "maarcoscuesta18"
+    ],
+    "public": 1.131693612269187,
+    "repo": "maarcoscuesta18/parametro-golfo-minigolfo-normuon-101",
+    "rev": "c4ba1478a1c5dfebd70a3e1448fd2ecb56453820"
+  },
+  {
+    "pr": 57,
+    "authors": [
+      "alejandrodopico2"
+    ],
+    "public": 1.114228705280698,
+    "repo": "AlexDopico/minigolfo-loop-69m-k2-muon",
+    "rev": "9aab621280322fd571c7138c57d06c2108be6758"
+  },
+  {
+    "pr": 59,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.0901924289592475,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 63,
+    "authors": [
+      "fj-blanco"
+    ],
+    "public": 1.097588806604966,
+    "repo": "fj-blanco/batan-98m",
+    "rev": "fe658d081c53fc43b30a4463f55adaea8172e66b"
+  },
+  {
+    "pr": 64,
+    "authors": [
+      "gomjota"
+    ],
+    "public": 1.0988752097936867,
+    "repo": "gomjota/parameter-golfo-qwen3-muon",
+    "rev": "279cd8b3121a50f142d8612b5653784bbcd1d7e8"
+  },
+  {
+    "pr": 65,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.1088749931947053,
+    "repo": "maurovidal/parametro-golfo-minigolfo-normuon-plus-s101",
+    "rev": "c7affa101c220179cb41d4aa829160e97c9cd317"
+  },
+  {
+    "pr": 67,
+    "authors": [
+      "maarcoscuesta18"
+    ],
+    "public": 1.0830293952780403,
+    "repo": "maarcoscuesta18/parametro-golfo-minigolfo-normuon-v4-s101",
+    "rev": "f6f76cd6291359617608c47a96b6bdf4346abde3"
+  },
+  {
+    "pr": 69,
+    "authors": [
+      "jsancs"
+    ],
+    "public": 1.0954812966515384,
+    "repo": "Javixy/parametro-golfo-minigolfo-qwen3-muon-5080",
+    "rev": "b63c3d19264c9b5647381d239cec4339f7421b6a"
+  },
+  {
+    "pr": 72,
+    "authors": [
+      "hsilvosa"
+    ],
+    "public": 1.0676997625661995,
+    "repo": "hsilvosa/minigolfo-loop-74m-k2-copy",
+    "rev": "13c7361d14839673c5afde240513aeba5701670c"
+  },
+  {
+    "pr": 73,
+    "authors": [
+      "hsilvosa"
+    ],
+    "public": 1.1142909055900785,
+    "repo": "hsilvosa/minigolfo-loop-55m-k3-qwen3",
+    "rev": "32a80b214f9605a3ae10b1bae9ed63fe9e11cc99"
+  },
+  {
+    "pr": 74,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.102657278500904,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 75,
+    "authors": [
+      "rubenfb23"
+    ],
+    "public": 1.0609653372191423,
+    "repo": "rubenfb23/bretema-minigolfo-s101",
+    "rev": "df5f42c4d3c1711d27bc5bca642f42393f053bec"
+  },
+  {
+    "pr": 77,
+    "authors": [
+      "rubenfb23"
+    ],
+    "public": 1.0567724492108557,
+    "repo": "rubenfb23/bretema-v21-minigolfo-s101",
+    "rev": "c4bb0d0dc09ecdcda52614f2673454555d18afa3"
+  },
+  {
+    "pr": 79,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.1366928131619445,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 81,
+    "authors": [
+      "arthurostapenko"
+    ],
+    "public": 1.0288527427058658,
+    "repo": "Mindcraft/tramontana-minigolfo-s101",
+    "rev": "f36ae23d2ff5c7b12a2d8feddaa5028ed2843ba6"
+  },
+  {
+    "pr": 82,
+    "authors": [
+      "arthurostapenko"
+    ],
+    "public": 1.025575882727629,
+    "repo": "Mindcraft/picaro-minigolfo-s101",
+    "rev": "8c7d3943719edc44598d0414ba0fd42aed7cffb4"
+  },
+  {
+    "pr": 84,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.103899663612787,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 85,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.0356500625385707,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 86,
+    "authors": [
+      "alejandrodopico2"
+    ],
+    "public": 1.0833512597848851,
+    "repo": "AlexDopico/minigolfo-loop-70m-k2-rotate-pure",
+    "rev": "4c29fae862fa36e6ebca5df6810e75813df9b7a3"
+  },
+  {
+    "pr": 87,
+    "authors": [
+      "alejandrodopico2"
+    ],
+    "public": 1.0584046901982498,
+    "repo": "AlexDopico/minigolfo-loop-74m-k2-rotate-copy",
+    "rev": "e1fd00b0ca241e2b7cf7c697871edac422a21c98"
+  },
+  {
+    "pr": 88,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.1366928131619445,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 90,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.0329747980114898,
+    "repo": "EduardGM/lexical-splinekan-v3-minigolfo-s101",
+    "rev": "5f43b39c03adc3f21383fbb375b8fad9bb807425"
+  },
+  {
+    "pr": 92,
+    "authors": [
+      "lmanuxx"
+    ],
+    "public": 1.0406867526431056,
+    "repo": "lmanuxx/r5-minigolfo-s101",
+    "rev": "d92ce9e4f2bd8e4bc79e4a0fed52725b98561aa0"
+  },
+  {
+    "pr": 98,
+    "authors": [
+      "jamarlli"
+    ],
+    "public": 1.034421819746849,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 101,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.0204916828829032,
+    "repo": "EduardGM/dpc-kan-picaro-minigolfo-s101",
+    "rev": "dfcb7d372f426e91464bf1c1866ec79fe58cd9dc"
+  },
+  {
+    "pr": 104,
+    "authors": [
+      "iznardo"
+    ],
+    "public": 1.0235363900841095,
+    "repo": "f1rediablo/minigolfo-lorca-s101",
+    "rev": "4558b0e4ecbcb2c03df3389a8d8dd1c1c23a13a0"
+  },
+  {
+    "pr": 105,
+    "authors": [
+      "iznardo"
+    ],
+    "public": 1.0203254180476093,
+    "repo": "f1rediablo/minigolfo-lorca-suave-s101",
+    "rev": "12c184b6c28b09d9b69a67b33180cdd2fb15d03a"
+  },
+  {
+    "pr": 106,
+    "authors": [
+      "dag00dag33"
+    ],
+    "public": 1.0614060174284767,
+    "repo": "digarcia33/parametro-golfo-stack1-core-500m",
+    "rev": "e31d1238dfb56567501faf8366e3c4e4f1a64bb9"
+  },
+  {
+    "pr": 107,
+    "authors": [
+      "dag00dag33"
+    ],
+    "public": 1.0603191008076602,
+    "repo": "digarcia33/parametro-golfo-stack1-bigram-500m",
+    "rev": "6273e538908b548afdabeef73d45a89a8c26af6b"
+  },
+  {
+    "pr": 108,
+    "authors": [
+      "maarcoscuesta18"
+    ],
+    "public": 1.0129721725887726,
+    "repo": "maarcoscuesta18/parametro-golfo-minigolfo-cauce-moe16-v5-bal-s101",
+    "rev": "c8cd5c9f356746531d0bea442f693860796aef40"
+  },
+  {
+    "pr": 109,
+    "authors": [
+      "iznardo"
+    ],
+    "public": 1.0107656906411366,
+    "repo": "f1rediablo/minigolfo-alberti-s101",
+    "rev": "5e2c1597739c6c9c7b1ac0f52afb0a28533fa238"
+  },
+  {
+    "pr": 110,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.028363958951538,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 114,
+    "authors": [
+      "rubenfb23"
+    ],
+    "public": 1.040191683781667,
+    "repo": "rubenfb23/bretema-v23-minigolfo-s101",
+    "rev": "0dc2e03b3f8f72c8cc00c50898409d780ee5bd82"
+  },
+  {
+    "pr": 115,
+    "authors": [
+      "iznardo"
+    ],
+    "public": 0.9911922737471365,
+    "repo": "f1rediablo/minigolfo-alberti-v2-s101",
+    "rev": "8cf11ae38fc1783970b8a98f50e6e6e94f039eb9"
+  },
+  {
+    "pr": 117,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.0917523552545008,
+    "repo": "maurovidal/parametro-golfo-minigolfo-soap-full-wsd-cwd-s101",
+    "rev": "e2dd788fc549758dbbd5308b6764bca7c03170fd"
+  },
+  {
+    "pr": 118,
+    "authors": [
+      "xoelrdgz"
+    ],
+    "public": 1.0728897717570447,
+    "repo": "xoelrdgz/lume-98m-s101",
+    "rev": "069ea4cb367e77f63623c28132099678326704c3"
+  },
+  {
+    "pr": 119,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.1162440295199934,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 121,
+    "authors": [
+      "rubenfb23"
+    ],
+    "public": 1.0394376800642005,
+    "repo": "rubenfb23/bretema-v5-minigolfo-s101",
+    "rev": "70244b9a2680004a3899c396cfc04d72597b099a"
+  },
+  {
+    "pr": 122,
+    "authors": [
+      "jsancs"
+    ],
+    "public": 1.0771477103992815,
+    "repo": "Javixy/parametro-golfo-minigolfo-qwen3-copia-5080",
+    "rev": "df429d55b5836fae2beea4479f898af6e82b8a65"
+  },
+  {
+    "pr": 128,
+    "authors": [
+      "alberto-guilabert"
+    ],
+    "public": 1.0520975841694744,
+    "repo": "alberto-jant/Cauce-Subloops-75M",
+    "rev": "3492f4feedb2baa1a7ddebed6c2afae61b6e1b6e"
+  },
+  {
+    "pr": 129,
+    "authors": [
+      "alejandrodopico2"
+    ],
+    "public": 1.080089887077035,
+    "repo": "AlexDopico/minigolfo-loop-moe-k2-rotate-pure",
+    "rev": "f31784a73f2197d1d0edbd1acb42d8bc8dfeb0cb"
+  },
+  {
+    "pr": 130,
+    "authors": [
+      "alejandrodopico2"
+    ],
+    "public": 1.0372265221702224,
+    "repo": "AlexDopico/minigolfo-loop-16l-moe-rotate-copy",
+    "rev": "6b57572cdc6974095419979c58fdb1e5c14745a0"
+  },
+  {
+    "pr": 133,
+    "authors": [
+      "rubenfb23"
+    ],
+    "public": 1.035787572193271,
+    "repo": "rubenfb23/bretema-v6-minigolfo-s101",
+    "rev": "35680ac47289a876d5a55fffb96ac4e69d2ce2b2"
+  },
+  {
+    "pr": 137,
+    "authors": [
+      "dag00dag33"
+    ],
+    "public": 1.0408761658509853,
+    "repo": "digarcia33/parametro-golfo-stack2-base-500m",
+    "rev": "5ab053d0fe728af944aa6a910a09d5211bb270e5"
+  },
+  {
+    "pr": 138,
+    "authors": [
+      "dag00dag33"
+    ],
+    "public": 1.0370210740896917,
+    "repo": "digarcia33/parametro-golfo-stack2-ademamix-500m",
+    "rev": "217b614d423694c296fb1117e73a2475b25069f3"
+  },
+  {
+    "pr": 139,
+    "authors": [
+      "xoelrdgz"
+    ],
+    "public": 1.0508103262295716,
+    "repo": "xoelrdgz/cinza-v1-s101",
+    "rev": "fe026a4c19c5db467f9a505fa17750a4b7cd4a1e"
+  },
+  {
+    "pr": 141,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.0291353401038859,
+    "repo": "EduardGM/lexical-mhc2-cross-splinekan-v4-minigolfo-s101",
+    "rev": "9949d6dcc5c395549e9c8ff598344278820cf3b2"
+  },
+  {
+    "pr": 143,
+    "authors": [
+      "jsancs"
+    ],
+    "public": 1.0666148070180974,
+    "repo": "Javixy/parametro-golfo-minigolfo-eco-pares-5080",
+    "rev": "fd380f114a573bc9ed229aefd1916fc9e4c4fa6d"
+  },
+  {
+    "pr": 144,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.2403264206561453,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 145,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.2027860055009543,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 146,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.2048040039691352,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 147,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.202426908761501,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 148,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.203842096724494,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 150,
+    "authors": [
+      "alejandrodopico2"
+    ],
+    "public": 1.0689521693438422,
+    "repo": "AlexDopico/minigolfo-loop-65m-16l-rotate-pure",
+    "rev": "c47376520687c072ba407e5e908486d5e8d59891"
+  },
+  {
+    "pr": 154,
+    "authors": [
+      "rubenfb23"
+    ],
+    "public": 1.026187258029357,
+    "repo": "rubenfb23/bretema-v7-minigolfo-s101",
+    "rev": "4a72903b2f1f0cd240e819d4139c391d82e029d0"
+  },
+  {
+    "pr": 156,
+    "authors": [
+      "alektebel"
+    ],
+    "public": 1.0365468869816377,
+    "repo": "kabesaml/minigolfo-cauce-lexico-raiz-s101",
+    "rev": "f9e2701a53c05d345fc657529f65e60e22ab0d05"
+  },
+  {
+    "pr": 158,
+    "authors": [
+      "franciscoandreo"
+    ],
+    "public": 1.0027214073081598,
+    "repo": "FranJAndreo/morfmore-v2-500-minigolfo-s101",
+    "rev": "ebd4e978dfb20be33aebbf3a7c8f88db29c66a0f"
+  },
+  {
+    "pr": 159,
+    "authors": [
+      "iznardo"
+    ],
+    "public": 0.9779767166456567,
+    "repo": "f1rediablo/minigolfo-alberti-v3-s101",
+    "rev": "9c611eae99ef378f57c21d465ae987bd72941210"
+  },
+  {
+    "pr": 163,
+    "authors": [
+      "alberto-guilabert"
+    ],
+    "public": 1.0366426983094326,
+    "repo": "alberto-jant/Sparse-Subloops-16",
+    "rev": "f63e9922773e6caf0fc639d488cbfb705ca35a47"
+  },
+  {
+    "pr": 164,
+    "authors": [
+      "alejandrodopico2"
+    ],
+    "public": 1.0259297443110897,
+    "repo": "AlexDopico/minigolfo-loop-16l-moe16-iterrouter-copy",
+    "rev": "cd4e2033bbec7f3b2c0b5d384e0fc853f892d1e5"
+  },
+  {
+    "pr": 165,
+    "authors": [
+      "iznardo"
+    ],
+    "public": 0.9736813572078314,
+    "repo": "f1rediablo/minigolfo-machado-eco-s101",
+    "rev": "f55ffdcaa228b7d7522e83f3ada81603b2b7bd78"
+  },
+  {
+    "pr": 166,
+    "authors": [
+      "dag00dag33"
+    ],
+    "public": 0.9915734124770152,
+    "repo": "digarcia33/parametro-golfo-stack3-moe-base",
+    "rev": "860bdf3c3af2d9a8ebd2a64fe1d065d4b956d422"
+  },
+  {
+    "pr": 167,
+    "authors": [
+      "carlosmartind"
+    ],
+    "public": 0.9914585677861821,
+    "repo": "Durfen/quijote-v5",
+    "rev": "0a6bf27e794ea2cfd12e582158709f63b27c4320"
+  },
+  {
+    "pr": 169,
+    "authors": [
+      "hsilvosa"
+    ],
+    "public": 0.9812408978656895,
+    "repo": "hsilvosa/minigolfo-engram-moe-41m-2ep",
+    "rev": "7b8b260c60523b90e6e31ccb192a6ae663bd8477"
+  },
+  {
+    "pr": 170,
+    "authors": [
+      "arthurostapenko"
+    ],
+    "public": 0.9597199686169955,
+    "repo": "Mindcraft/picaro-v3-minigolfo-s101",
+    "rev": "529b0aeb841d11b7fdb8d1f4096619277b33ae49"
+  },
+  {
+    "pr": 171,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.1701992775638004,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 172,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.1988141848837506,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 173,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.1987526975826854,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 174,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.187726400675619,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 176,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.0862119012991904,
+    "repo": "maurovidal/parametro-golfo-minigolfo-soap-full-b64-ademamix-aux-s101",
+    "rev": "bbabc6834743f5f92808ed931dc9709b218b31ec"
+  },
+  {
+    "pr": 177,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.0908394532199246,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 178,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.0947308572268966,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 179,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.0910597777427247,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 180,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.096211451757243,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 181,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.0862397054941497,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 182,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.0429668830732244,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 184,
+    "authors": [
+      "rubenfb23"
+    ],
+    "public": 1.0242043317128113,
+    "repo": "rubenfb23/bretema-v8c-minigolfo-s101",
+    "rev": "9e229658b3810f6f18dd4d84f71d33248646a0cc"
+  },
+  {
+    "pr": 186,
+    "authors": [
+      "greg3001"
+    ],
+    "public": 0.9762387399365837,
+    "repo": "Greg3001/minigolfo-llull-s101",
+    "rev": "4f3908e67ce629884a0e75d592c99d1bc40ff769"
+  },
+  {
+    "pr": 189,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.0382494833067055,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 190,
+    "authors": [
+      "dag00dag33"
+    ],
+    "public": 0.9864976832570219,
+    "repo": "digarcia33/parametro-golfo-stack3-moe-mhc",
+    "rev": "0711178f80c3ef2234f3d10ee36109de3dd72d44"
+  },
+  {
+    "pr": 191,
+    "authors": [
+      "dag00dag33"
+    ],
+    "public": 0.9967461847832778,
+    "repo": "digarcia33/parametro-golfo-stack3-moe-mtp",
+    "rev": "a9bf42001753fb342fc18b7df497f858fc01273c"
+  },
+  {
+    "pr": 192,
+    "authors": [
+      "dag00dag33"
+    ],
+    "public": 1.0237471233180915,
+    "repo": "digarcia33/parametro-golfo-stack3-moe-dualmom",
+    "rev": "2cd71c50174db5ed2cbb8776a38f1143011513ec"
+  },
+  {
+    "pr": 193,
+    "authors": [
+      "iznardo"
+    ],
+    "public": 0.9534193743280548,
+    "repo": "f1rediablo/minigolfo-alberti-v4-s101",
+    "rev": "f729c8fb0cfa8926fcf0c56e3bf76085c2f0c38b"
+  },
+  {
+    "pr": 196,
+    "authors": [
+      "lmanuxx"
+    ],
+    "public": 0.9931028878900603,
+    "repo": "lmanuxx/r8-minigolfo-s101",
+    "rev": "0a0cd5b600df1294b17ffb4c6ca77aff8a78f635"
+  },
+  {
+    "pr": 198,
+    "authors": [
+      "greg3001"
+    ],
+    "public": 0.9631997003558602,
+    "repo": "Greg3001/minigolfo-llull-v2-s101",
+    "rev": "40c18682c6ddd73047c2556b998ba0134128663d"
+  },
+  {
+    "pr": 200,
+    "authors": [
+      "alberto-guilabert"
+    ],
+    "public": 1.035991031156016,
+    "repo": "alberto-jant/Conditioned-Subloops-16",
+    "rev": "7884d46674c0f06b5b9cbe5e205eae38ab361340"
+  },
+  {
+    "pr": 201,
+    "authors": [
+      "adriihdezz"
+    ],
+    "public": 1.0048441330769295,
+    "repo": "adriihdezz/minigolfo-cauce-moe-lang-s101",
+    "rev": "8464f103491a3fa3948e997a66b3851d03f5975f"
+  },
+  {
+    "pr": 202,
+    "authors": [
+      "alejandrodopico2"
+    ],
+    "public": 1.019306986005644,
+    "repo": "AlexDopico/minigolfo-loop-16l-moe32-all-iterrouter-copy",
+    "rev": "ef27963f1e25d80dd709815eb0f9349ac15a1d22"
+  },
+  {
+    "pr": 203,
+    "authors": [
+      "maarcoscuesta18"
+    ],
+    "public": 0.9989492223695522,
+    "repo": "maarcoscuesta18/parametro-golfo-minigolfo-qwen-mini-moe-v41-s101",
+    "rev": "6387e257b0e7c505357546aee074ef1624c6599f"
+  },
+  {
+    "pr": 205,
+    "authors": [
+      "ferpb"
+    ],
+    "public": 1.05847755705047,
+    "repo": "ferpb/compact-moe-pointer-minigolfo",
+    "rev": "b4cf54ac3899f66c93e464deee99a16c0efad0ff"
+  },
+  {
+    "pr": 207,
+    "authors": [
+      "franciscoandreo"
+    ],
+    "public": 0.9835386263420373,
+    "repo": "FranJAndreo/iberia-500k-c-minigolfo-s101",
+    "rev": "8390d53fef0fdd2c69ceab48f155da581df44659"
+  },
+  {
+    "pr": 208,
+    "authors": [
+      "gomjota"
+    ],
+    "public": 1.003956811704616,
+    "repo": "gomjota/faro-v6-minigolfo-s101",
+    "rev": "57da78e9ddc867b7dd3626e38b64dec11e1293e2"
+  },
+  {
+    "pr": 209,
+    "authors": [
+      "alejandrolavandeira"
+    ],
+    "public": 0.9714767576989656,
+    "repo": "Champikch/minigolfo-lexical-copy-moe-gen5",
+    "rev": "823ba272767101dfc7af8202cc5756b7b130e3cd"
+  },
+  {
+    "pr": 212,
+    "authors": [
+      "neorichi"
+    ],
+    "public": 0.9484798975300741,
+    "repo": "neorichi/minigolfo-moe128-sobre-alberti-v4-s101",
+    "rev": "fdbdf506f8ce4bd636b2504227a42da4a38c6007"
+  },
+  {
+    "pr": 215,
+    "authors": [
+      "rubenfb23"
+    ],
+    "public": 1.0135416104549702,
+    "repo": "rubenfb23/bretema-v9c-minigolfo-s101",
+    "rev": "5021cad15f1a22eee9fce34fdc102c2496e6efa2"
+  },
+  {
+    "pr": 216,
+    "authors": [
+      "a-vogel-f"
+    ],
+    "public": 0.9807833691834603,
+    "repo": "a-vogel/minigolfo-golfo-moe-v4-14l-d640-32e-s101",
+    "rev": "bf55413edc3827f323a4b7c51d7e69485cdc3e9f"
+  },
+  {
+    "pr": 218,
+    "authors": [
+      "xoelrdgz"
+    ],
+    "public": 0.9789454686726858,
+    "repo": "xoelrdgz/ouro-s101",
+    "rev": "6a3c88d699affe79419fdd2d4b5d4a775c59e913"
+  },
+  {
+    "pr": 221,
+    "authors": [
+      "jsancs"
+    ],
+    "public": 1.030188370386334,
+    "repo": "Javixy/parametro-golfo-latentmoe-null-experts-h100",
+    "rev": "610fd2ab47647a4e506a833076fbbfc8f9772953"
+  },
+  {
+    "pr": 222,
+    "authors": [
+      "jsancs"
+    ],
+    "public": 1.0382527772653911,
+    "repo": "Javixy/parametro-golfo-latentmoe-multi-head-h100",
+    "rev": "31b4421ac22af9cd0b35d0eeec1725a80a7bd9cc"
+  },
+  {
+    "pr": 223,
+    "authors": [
+      "jsancs"
+    ],
+    "public": 1.0321556596793178,
+    "repo": "Javixy/parametro-golfo-latentmoe-block-attnres-5090",
+    "rev": "dbb9d45beaf413484349aa648875b0cc46daf7e5"
+  },
+  {
+    "pr": 224,
+    "authors": [
+      "iznardo"
+    ],
+    "public": 0.9553193869137709,
+    "repo": "f1rediablo/minigolfo-alberti-v5-s101",
+    "rev": "e6629e589c7eb501ceb0c74699a5d365e3ceeb64"
+  },
+  {
+    "pr": 228,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.0086822948727425,
+    "repo": "EduardGM/mome-ultra-v2-minigolfo-s101",
+    "rev": "8b5ac857561439b504eafc7c58c7deb4733b9168"
+  },
+  {
+    "pr": 229,
+    "authors": [
+      "carlosmartind"
+    ],
+    "public": 0.9717554023310441,
+    "repo": "Durfen/quijote-v6-eco",
+    "rev": "c572f3e8fe6a31581629614be4a81563297ffd99"
+  },
+  {
+    "pr": 232,
+    "authors": [
+      "alberto-guilabert"
+    ],
+    "public": 1.030927658433666,
+    "repo": "alberto-jant/Deep-Subloops-16",
+    "rev": "8e614e492bf3308b1dcd7cd5abdf51d4d391a2ad"
+  },
+  {
+    "pr": 234,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 1.0442780158292442,
+    "repo": "EduardGM/tlm-moe-inverso-minigolfo-s101",
+    "rev": "b6ca2ce3127da76d09075a8d68d8e96e2c07808a"
+  },
+  {
+    "pr": 235,
+    "authors": [
+      "gomjota"
+    ],
+    "public": 0.9642986552292149,
+    "repo": "gomjota/telar-v1-minigolfo-s101",
+    "rev": "4b8076543b5674215e1f6df3a55928ade66f91e3"
+  },
+  {
+    "pr": 236,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 0.9854079194930736,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 238,
+    "authors": [
+      "lmanuxx"
+    ],
+    "public": 0.969957812796614,
+    "repo": "lmanuxx/r9-minigolfo-s101",
+    "rev": "25b29b3c6a1520e94023a66b121386c567206c51"
+  },
+  {
+    "pr": 240,
+    "authors": [
+      "albertomartin11"
+    ],
+    "public": 0.9998376857149236,
+    "repo": "albertomarmar11/botijo-v3-s101",
+    "rev": "db3d9acbfc375d16aefc4493453c084ae4bcb246"
+  },
+  {
+    "pr": 242,
+    "authors": [
+      "rubenfb23"
+    ],
+    "public": 1.007048207504648,
+    "repo": "rubenfb23/bretema-v10a-minigolfo-s101",
+    "rev": "8a6669d9e0bf1fe1301fb204c94874e8cbdbd9cd"
+  },
+  {
+    "pr": 243,
+    "authors": [
+      "dag00dag33"
+    ],
+    "public": 0.9708160331448472,
+    "repo": "digarcia33/parametro-golfo-stack4-base",
+    "rev": "2832d2849a08dc5b4a2d6f20f020da7de4c86115"
+  },
+  {
+    "pr": 244,
+    "authors": [
+      "dag00dag33"
+    ],
+    "public": 0.9841821281520176,
+    "repo": "digarcia33/parametro-golfo-stack4-deltanet",
+    "rev": "dd3cfd91d2283c39c777d1d414b47e2a8b5ce8ca"
+  },
+  {
+    "pr": 245,
+    "authors": [
+      "dag00dag33"
+    ],
+    "public": 0.9849027266845247,
+    "repo": "digarcia33/parametro-golfo-stack4-dynk",
+    "rev": "e90211d8f2770b3bcd1ea9da2320a59ae17d67b3"
+  },
+  {
+    "pr": 247,
+    "authors": [
+      "aballano"
+    ],
+    "public": 1.0653072392580059,
+    "repo": "Aballano/baia-moe-minigolfo-s101",
+    "rev": "0a29973e37cb22832d29e6da300559af5ce3d5a9"
+  },
+  {
+    "pr": 249,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 0.9480951695221532,
+    "repo": "maurovidal/parametro-golfo-minigolfo-moe128g-soap2d-s101",
+    "rev": "ee7605578f2cb4d3f2b2112c4b1f8daf083b5332"
+  },
+  {
+    "pr": 250,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 0.9490142913983386,
+    "repo": "maurovidal/parametro-golfo-minigolfo-moe128g-no-ademamix-s101",
+    "rev": "b565eb332f75f7b03cd8fc5b20278d2875ec6833"
+  },
+  {
+    "pr": 251,
+    "authors": [
+      "neorichi"
+    ],
+    "public": 0.9461555826013943,
+    "repo": "neorichi/minigolfo-moe128g-ns5-s101",
+    "rev": "699d9dd4a6699388df67ae36bd19115ffc4e64c7"
+  },
+  {
+    "pr": 252,
+    "authors": [
+      "javipercor"
+    ],
+    "public": 0.973028662591372,
+    "repo": "javipercor/minigolfo-golfo-titan-c500-v31-s101",
+    "rev": "9202dfe3abe181b7669d98795e526484126fd09a"
+  },
+  {
+    "pr": 254,
+    "authors": [
+      "fj-blanco"
+    ],
+    "public": 0.9444165308165213,
+    "repo": "fj-blanco/baciyelmo",
+    "rev": "7035a36d62bc5338c9d37ddfd3c0749ba08f3286"
+  },
+  {
+    "pr": 255,
+    "authors": [
+      "neorichi"
+    ],
+    "public": 0.9433955642476964,
+    "repo": "neorichi/minigolfo-moe128g-ns5-memoria-s101",
+    "rev": "d4a569d746a5d0ca694b0e073b584227821d7e72"
+  },
+  {
+    "pr": 256,
+    "authors": [
+      "carlosmartind"
+    ],
+    "public": 0.966060217765375,
+    "repo": "Durfen/quijote-v7",
+    "rev": "f68db0d75b50f04a636c712cdf82db2c8670cae4"
+  },
+  {
+    "pr": 259,
+    "authors": [
+      "jonanderruizcolmenares"
+    ],
+    "public": 1.1423205228520255,
+    "repo": "JARC97-CL/JARC-1",
+    "rev": "2cc4503e4aac74702cb82499d89747e568f75493"
+  },
+  {
+    "pr": 261,
+    "authors": [
+      "rherale"
+    ],
+    "public": 0.9594036665541712,
+    "repo": "RHerAle/minigolfo-unamuno-v3-s101",
+    "rev": "aa4e67dca6a4556036c0731b9e00affce4095d0b"
+  },
+  {
+    "pr": 263,
+    "authors": [
+      "rherale"
+    ],
+    "public": 0.9530316043448959,
+    "repo": "RHerAle/minigolfo-alberti-v4-mhc4-s101",
+    "rev": "5e05055ba81dd5084496d6c21168908111fb32ae"
+  },
+  {
+    "pr": 265,
+    "authors": [
+      "fj-blanco"
+    ],
+    "public": 0.9424830732409606,
+    "repo": "fj-blanco/baciyelmo-v2",
+    "rev": "65001e7060dc4255c281f3dfadb1f6f6592c1c2c"
+  },
+  {
+    "pr": 268,
+    "authors": [
+      "pablosanchezcontento-afk"
+    ],
+    "public": 0.9429233292733671,
+    "repo": "Pablosc528/minigolfo-moe128-memoria-conjunta-s101",
+    "rev": "b5e20944bd8478e69000e213cde74d63394693f4"
+  },
+  {
+    "pr": 269,
+    "authors": [
+      "javipercor"
+    ],
+    "public": 0.9453534228482303,
+    "repo": "javipercor/minigolfo-golfo-titan-v5-s102",
+    "rev": "caeecc467a0c45b9fb2cae613696c0a4e810fcae"
+  },
+  {
+    "pr": 270,
+    "authors": [
+      "pablosanchezcontento-afk"
+    ],
+    "public": 0.9456366829112826,
+    "repo": "Pablosc528/minigolfo-moe128-memoria-s101",
+    "rev": "e735b776d6123bafcce1345a527b55a61cc06d40"
+  },
+  {
+    "pr": 272,
+    "authors": [
+      "hsilvosa"
+    ],
+    "public": 0.9483385746573176,
+    "repo": "hsilvosa/minigolfo-mhc-swa-engram-56m",
+    "rev": "a3019c3559abd26f1f90b61da6e38f54c6d6289f"
+  },
+  {
+    "pr": 274,
+    "authors": [
+      "victoruceda"
+    ],
+    "public": 0.942099001474574,
+    "repo": "victorucd/minigolfo-ns5-memoria-s101",
+    "rev": "c70ca016acb922cf740c5bcd677b86c22be26341"
+  },
+  {
+    "pr": 276,
+    "authors": [
+      "eduardgilm"
+    ],
+    "public": 0.9411631258657358,
+    "repo": "EduardGM/mega-fusion-ns5-minigolfo-s101",
+    "rev": "a35f75b1b8803885784955915c1efb50741a2260"
+  },
+  {
+    "pr": 277,
+    "authors": [
+      "javipercor"
+    ],
+    "public": 0.94287158083985,
+    "repo": "javipercor/minigolfo-golfo-titan-v5-memoria-v21-s102",
+    "rev": "14e323712ec5236db424852e30e478f84bf177a9"
+  },
+  {
+    "pr": 278,
+    "authors": [
+      "maurovidal23"
+    ],
+    "public": 1.2350047940607944,
+    "repo": null,
+    "rev": null
+  },
+  {
+    "pr": 281,
+    "authors": [
+      "arthurostapenko"
+    ],
+    "public": 0.9405547750706552,
+    "repo": "Mindcraft/picaro-v5-minigolfo-s101",
+    "rev": "b8956f9f1109246c98cc1ea9c0043353565d45d1"
+  },
+  {
+    "pr": 282,
+    "authors": [
+      "marc-1212"
+    ],
+    "public": 1.1309242461617532,
+    "repo": "marc-1212/minigolfo-loop-2p2x4p2-muon-v1",
+    "rev": "e75f740284c273e581e4cf60a233ff48a496410d"
+  },
+  {
+    "pr": 284,
+    "authors": [
+      "calvoseko"
+    ],
+    "public": 0.9408929414923499,
+    "repo": "calvoseko/minigolfo-frases-compuerta-s101",
+    "rev": "0e4ca9cbc8262019cdfe802761550058a1fb56ed"
+  },
+  {
+    "pr": 286,
+    "authors": [
+      "neorichi"
+    ],
+    "public": 0.9415512985360894,
+    "repo": "neorichi/minigolfo-moe128g-ns5-memoria-conjunta-s101",
+    "rev": "44546f16ef2664582599a01b0c390b3bc9e58897"
+  },
+  {
+    "pr": 287,
+    "authors": [
+      "neorichi"
+    ],
+    "public": 0.940296402652592,
+    "repo": "neorichi/minigolfo-moe128g-ns5-memoria-conjunta-interp-s101",
+    "rev": "762ded1ce1502b49b72dba50b32995317ac9e29b"
+  },
+  {
+    "pr": 289,
+    "authors": [
+      "calvoseko"
+    ],
+    "public": 0.9395217193470657,
+    "repo": "calvoseko/minigolfo-mezcla-final-s101",
+    "rev": "2ce087ab45e76940daa99b24376af8bc52c137c8"
+  },
+  {
+    "pr": 291,
+    "authors": [
+      "arthurostapenko"
+    ],
+    "public": 0.9392671225569069,
+    "repo": "Mindcraft/picaro-v6-minigolfo-s101",
+    "rev": "095a4d01d70f5f056398ed2e9ae6b54c0b7ed2f7"
+  },
+  {
+    "pr": 293,
+    "authors": [
+      "victoruceda"
+    ],
+    "public": 0.9394412765870872,
+    "repo": "victorucd/minigolfo-ns5-conjunta-frases-s101",
+    "rev": "29e1428103c9bd0ad11393015dc5ae95b5620e8c"
+  },
+  {
+    "pr": 295,
+    "authors": [
+      "victoruceda"
+    ],
+    "public": 0.9381960771416777,
+    "repo": "victorucd/minigolfo-ns5-conjunta-compuerta-s101",
+    "rev": "a6cec994ea596f4c6785721e1ae1e18319658059"
+  },
+  {
+    "pr": 299,
+    "authors": [
+      "calvoseko"
+    ],
+    "public": 0.9381624876412807,
+    "repo": "calvoseko/minigolfo-ns5-mezcla-s101",
+    "rev": "9ece532652f94bdb9513b39a8dcad1a42caaffb2"
+  },
+  {
+    "pr": 300,
+    "authors": [
+      "javipercor"
+    ],
+    "public": 0.9407505199393927,
+    "repo": "javipercor/minigolfo-golfo-titan-v5-memoria-v31-s102",
+    "rev": "efabe000a085769e7def802575b10167d9f2b44d"
+  },
+  {
+    "pr": 303,
+    "authors": [
+      "arthurostapenko"
+    ],
+    "public": 0.9370244968017942,
+    "repo": "Mindcraft/picaro-v7-2027",
+    "rev": "14016daece2fd65bf761b5eea3a4c96fd7172659"
+  },
+  {
+    "pr": 305,
+    "authors": [
+      "victoruceda"
+    ],
+    "public": 0.9378672052193509,
+    "repo": "victorucd/minigolfo-ns5-conjunta-compuerta-rutas-s101",
+    "rev": "1f1baca43d61ca7c3232876b7b286068bb320caf"
+  },
+  {
+    "pr": 307,
+    "authors": [
+      "victoruceda"
+    ],
+    "public": 0.9365959727399975,
+    "repo": "victorucd/minigolfo-picaro-v7-rutas-s101",
+    "rev": "6632727e92aae03b869700200c51caff7ed8cde8"
+  },
+  {
+    "pr": 308,
+    "authors": [
+      "hsilvosa"
+    ],
+    "public": 0.9438701813621545,
+    "repo": "hsilvosa/minigolfo-mhc-swa-engram-56m-mem",
+    "rev": "561675a345a6ac69fa7cb8bd36f6e475b4b35bd3"
+  },
+  {
+    "pr": 309,
+    "authors": [
+      "alejandrolavandeira"
+    ],
+    "public": 0.9558630594116313,
+    "repo": "Champikch/minigolfo-lexical-copy-moe-gen8",
+    "rev": "a4339285835907142c5b187f63aa8fb6b6259ef5"
+  },
+  {
+    "pr": 311,
+    "authors": [
+      "franciscoandreo"
+    ],
+    "public": 0.9380604085562855,
+    "repo": "FranJAndreo/iberia-marea-b-s101",
+    "rev": "a2a4161efd1968462677023e2a281363abccd1ae"
+  },
+  {
+    "pr": 316,
+    "authors": [
+      "arthurostapenko"
+    ],
+    "public": 0.9360206012170114,
+    "repo": "Mindcraft/picaro-v8",
+    "rev": "ae0d9b433b184d23a78885e857457b1af3abc0a6"
+  },
+  {
+    "pr": 317,
+    "authors": [
+      "neorichi"
+    ],
+    "public": 0.9382045961330526,
+    "repo": "neorichi/minigolfo-moe128g-ns5-frases-compuerta-s101",
+    "rev": "e730d98d034d2b80fa916c9af15153c9bb2427c3"
+  },
+  {
+    "pr": 319,
+    "authors": [
+      "pablosanchezcontento-afk"
+    ],
+    "public": 0.937260321964036,
+    "repo": "Pablosc528/minigolfo-paola-refinador-rutas",
+    "rev": "4c7eea86f61abdfc9322ab118cc7e7bf7fc19ab6"
+  },
+  {
+    "pr": 321,
+    "authors": [
+      "neorichi"
+    ],
+    "public": 0.9377690183270253,
+    "repo": "neorichi/minigolfo-ns5-frases-compuerta-rutas6-s101",
+    "rev": "6fbceff88d1b639546f9f4e3ce5cefe801f8de08"
+  },
+  {
+    "pr": 324,
+    "authors": [
+      "ploliver"
+    ],
+    "public": 0.9389639735959108,
+    "repo": "ploliver/minigolfo-joint-ns5-s101",
+    "rev": "189535de33fcb25a4845097ff82a39918b9be629"
+  },
+  {
+    "pr": 326,
+    "authors": [
+      "franciscoandreo"
+    ],
+    "public": 0.9340051760801457,
+    "repo": "FranJAndreo/iberia-marea-rutas-foco-plus-f-s102",
+    "rev": "b435358c420ada878e314948208da28d922bf8e0"
+  }
+]
