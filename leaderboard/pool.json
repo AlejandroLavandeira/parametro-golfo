@@ -1519,5 +1519,14 @@
     "public": 0.9339441648662814,
     "repo": "neorichi/minigolfo-marea-f-rutas6",
     "rev": "53db605cc8925cf8ba79ddc910a6c2ba7571f310"
+  },
+  {
+    "pr": 339,
+    "authors": [
+      "rubenfb23"
+    ],
+    "public": 0.9338130495616668,
+    "repo": "rubenfb23/bretema-v12e-minigolfo-s102",
+    "rev": "689701917e3b462b7cd1d8ec4c48c26f5f25bb9a"
   }
 ]
