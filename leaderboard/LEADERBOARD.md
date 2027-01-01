@@ -268,9 +268,9 @@ Mejor marca histórica por persona. Cuenta el BPB ponderado del último checkpoi
 
 | PR | Estado |
 |---|---|
-| [#359](https://github.com/cervanteslabs/parametro-golfo/pull/359) | Próximo corte |
-| [#358](https://github.com/cervanteslabs/parametro-golfo/pull/358) | Próximo corte |
-| [#356](https://github.com/cervanteslabs/parametro-golfo/pull/356) | Próximo corte |
+| [#359](https://github.com/cervanteslabs/parametro-golfo/pull/359) | En cola |
+| [#358](https://github.com/cervanteslabs/parametro-golfo/pull/358) | En cola |
+| [#356](https://github.com/cervanteslabs/parametro-golfo/pull/356) | En cola |
 | [#353](https://github.com/cervanteslabs/parametro-golfo/pull/353) | En cola |
 | [#352](https://github.com/cervanteslabs/parametro-golfo/pull/352) | En cola |
 | [#350](https://github.com/cervanteslabs/parametro-golfo/pull/350) | En cola |
@@ -278,13 +278,13 @@ Mejor marca histórica por persona. Cuenta el BPB ponderado del último checkpoi
 | [#346](https://github.com/cervanteslabs/parametro-golfo/pull/346) | Evaluando |
 | [#342](https://github.com/cervanteslabs/parametro-golfo/pull/342) | En cola |
 | [#339](https://github.com/cervanteslabs/parametro-golfo/pull/339) | En cola |
-| [#337](https://github.com/cervanteslabs/parametro-golfo/pull/337) | Evaluando |
+| [#337](https://github.com/cervanteslabs/parametro-golfo/pull/337) | En cola |
 | [#335](https://github.com/cervanteslabs/parametro-golfo/pull/335) | En cola |
 | [#333](https://github.com/cervanteslabs/parametro-golfo/pull/333) | En cola |
 | [#332](https://github.com/cervanteslabs/parametro-golfo/pull/332) | En cola |
 | [#331](https://github.com/cervanteslabs/parametro-golfo/pull/331) | En cola |
 | [#329](https://github.com/cervanteslabs/parametro-golfo/pull/329) | En cola |
-| [#326](https://github.com/cervanteslabs/parametro-golfo/pull/326) | En cola |
+| [#326](https://github.com/cervanteslabs/parametro-golfo/pull/326) | Evaluando |
 | [#324](https://github.com/cervanteslabs/parametro-golfo/pull/324) | En cola |
 | [#321](https://github.com/cervanteslabs/parametro-golfo/pull/321) | En cola |
 | [#319](https://github.com/cervanteslabs/parametro-golfo/pull/319) | En cola |
