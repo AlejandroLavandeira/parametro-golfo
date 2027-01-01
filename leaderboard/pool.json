@@ -1231,5 +1231,14 @@
     "public": 0.9674337386622428,
     "repo": "maarcoscuesta18/parametro-golfo-minigolfo-qwen-mini-moe-v54-s101",
     "rev": "e52125e2f9ff3f2c079c6cd286b20f0d3d7bde99"
+  },
+  {
+    "pr": 359,
+    "authors": [
+      "neorichi"
+    ],
+    "public": 0.9266479339248728,
+    "repo": "neorichi/minigolfo-ultragolfo-v9-fin-texto",
+    "rev": "12250b0588ee5759a672b3803dc64f0aa116c6e3"
   }
 ]
