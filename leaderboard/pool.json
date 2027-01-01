@@ -1,68 +1,5 @@
 [
   {
-    "pr": 36,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 1.0697911427453155,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 37,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 1.0764935027918459,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 41,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 1.1366928131619445,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 44,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 1.0461048053088624,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 47,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 1.0626499038218162,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 48,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 1.0386759258354596,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 54,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 1.1039365435446986,
-    "repo": null,
-    "rev": null
-  },
-  {
     "pr": 56,
     "authors": [
       "maarcoscuesta18"
@@ -81,15 +18,6 @@
     "rev": "9aab621280322fd571c7138c57d06c2108be6758"
   },
   {
-    "pr": 59,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 1.0901924289592475,
-    "repo": null,
-    "rev": null
-  },
-  {
     "pr": 63,
     "authors": [
       "fj-blanco"
@@ -97,15 +25,6 @@
     "public": 1.097588806604966,
     "repo": "fj-blanco/batan-98m",
     "rev": "fe658d081c53fc43b30a4463f55adaea8172e66b"
-  },
-  {
-    "pr": 64,
-    "authors": [
-      "gomjota"
-    ],
-    "public": 1.0988752097936867,
-    "repo": "gomjota/parameter-golfo-qwen3-muon",
-    "rev": "279cd8b3121a50f142d8612b5653784bbcd1d7e8"
   },
   {
     "pr": 65,
@@ -153,15 +72,6 @@
     "rev": "32a80b214f9605a3ae10b1bae9ed63fe9e11cc99"
   },
   {
-    "pr": 74,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.102657278500904,
-    "repo": null,
-    "rev": null
-  },
-  {
     "pr": 75,
     "authors": [
       "rubenfb23"
@@ -178,15 +88,6 @@
     "public": 1.0567724492108557,
     "repo": "rubenfb23/bretema-v21-minigolfo-s101",
     "rev": "c4bb0d0dc09ecdcda52614f2673454555d18afa3"
-  },
-  {
-    "pr": 79,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 1.1366928131619445,
-    "repo": null,
-    "rev": null
   },
   {
     "pr": 81,
@@ -207,24 +108,6 @@
     "rev": "8c7d3943719edc44598d0414ba0fd42aed7cffb4"
   },
   {
-    "pr": 84,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.103899663612787,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 85,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.0356500625385707,
-    "repo": null,
-    "rev": null
-  },
-  {
     "pr": 86,
     "authors": [
       "alejandrodopico2"
@@ -243,15 +126,6 @@
     "rev": "e1fd00b0ca241e2b7cf7c697871edac422a21c98"
   },
   {
-    "pr": 88,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 1.1366928131619445,
-    "repo": null,
-    "rev": null
-  },
-  {
     "pr": 90,
     "authors": [
       "eduardgilm"
@@ -268,15 +142,6 @@
     "public": 1.0406867526431056,
     "repo": "lmanuxx/r5-minigolfo-s101",
     "rev": "d92ce9e4f2bd8e4bc79e4a0fed52725b98561aa0"
-  },
-  {
-    "pr": 98,
-    "authors": [
-      "jamarlli"
-    ],
-    "public": 1.034421819746849,
-    "repo": null,
-    "rev": null
   },
   {
     "pr": 101,
@@ -342,15 +207,6 @@
     "rev": "5e2c1597739c6c9c7b1ac0f52afb0a28533fa238"
   },
   {
-    "pr": 110,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.028363958951538,
-    "repo": null,
-    "rev": null
-  },
-  {
     "pr": 114,
     "authors": [
       "rubenfb23"
@@ -378,24 +234,6 @@
     "rev": "e2dd788fc549758dbbd5308b6764bca7c03170fd"
   },
   {
-    "pr": 118,
-    "authors": [
-      "xoelrdgz"
-    ],
-    "public": 1.0728897717570447,
-    "repo": "xoelrdgz/lume-98m-s101",
-    "rev": "069ea4cb367e77f63623c28132099678326704c3"
-  },
-  {
-    "pr": 119,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 1.1162440295199934,
-    "repo": null,
-    "rev": null
-  },
-  {
     "pr": 121,
     "authors": [
       "rubenfb23"
@@ -403,15 +241,6 @@
     "public": 1.0394376800642005,
     "repo": "rubenfb23/bretema-v5-minigolfo-s101",
     "rev": "70244b9a2680004a3899c396cfc04d72597b099a"
-  },
-  {
-    "pr": 122,
-    "authors": [
-      "jsancs"
-    ],
-    "public": 1.0771477103992815,
-    "repo": "Javixy/parametro-golfo-minigolfo-qwen3-copia-5080",
-    "rev": "df429d55b5836fae2beea4479f898af6e82b8a65"
   },
   {
     "pr": 128,
@@ -466,78 +295,6 @@
     "public": 1.0370210740896917,
     "repo": "digarcia33/parametro-golfo-stack2-ademamix-500m",
     "rev": "217b614d423694c296fb1117e73a2475b25069f3"
-  },
-  {
-    "pr": 139,
-    "authors": [
-      "xoelrdgz"
-    ],
-    "public": 1.0508103262295716,
-    "repo": "xoelrdgz/cinza-v1-s101",
-    "rev": "fe026a4c19c5db467f9a505fa17750a4b7cd4a1e"
-  },
-  {
-    "pr": 141,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 1.0291353401038859,
-    "repo": "EduardGM/lexical-mhc2-cross-splinekan-v4-minigolfo-s101",
-    "rev": "9949d6dcc5c395549e9c8ff598344278820cf3b2"
-  },
-  {
-    "pr": 143,
-    "authors": [
-      "jsancs"
-    ],
-    "public": 1.0666148070180974,
-    "repo": "Javixy/parametro-golfo-minigolfo-eco-pares-5080",
-    "rev": "fd380f114a573bc9ed229aefd1916fc9e4c4fa6d"
-  },
-  {
-    "pr": 144,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.2403264206561453,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 145,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.2027860055009543,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 146,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.2048040039691352,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 147,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.202426908761501,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 148,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.203842096724494,
-    "repo": null,
-    "rev": null
   },
   {
     "pr": 150,
@@ -648,42 +405,6 @@
     "rev": "529b0aeb841d11b7fdb8d1f4096619277b33ae49"
   },
   {
-    "pr": 171,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.1701992775638004,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 172,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.1988141848837506,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 173,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.1987526975826854,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 174,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.187726400675619,
-    "repo": null,
-    "rev": null
-  },
-  {
     "pr": 176,
     "authors": [
       "maurovidal23"
@@ -691,60 +412,6 @@
     "public": 1.0862119012991904,
     "repo": "maurovidal/parametro-golfo-minigolfo-soap-full-b64-ademamix-aux-s101",
     "rev": "bbabc6834743f5f92808ed931dc9709b218b31ec"
-  },
-  {
-    "pr": 177,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.0908394532199246,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 178,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.0947308572268966,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 179,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.0910597777427247,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 180,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.096211451757243,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 181,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.0862397054941497,
-    "repo": null,
-    "rev": null
-  },
-  {
-    "pr": 182,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 1.0429668830732244,
-    "repo": null,
-    "rev": null
   },
   {
     "pr": 184,
@@ -763,15 +430,6 @@
     "public": 0.9762387399365837,
     "repo": "Greg3001/minigolfo-llull-s101",
     "rev": "4f3908e67ce629884a0e75d592c99d1bc40ff769"
-  },
-  {
-    "pr": 189,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 1.0382494833067055,
-    "repo": null,
-    "rev": null
   },
   {
     "pr": 190,
@@ -1017,15 +675,6 @@
     "rev": "4b8076543b5674215e1f6df3a55928ade66f91e3"
   },
   {
-    "pr": 236,
-    "authors": [
-      "eduardgilm"
-    ],
-    "public": 0.9854079194930736,
-    "repo": null,
-    "rev": null
-  },
-  {
     "pr": 238,
     "authors": [
       "lmanuxx"
@@ -1069,15 +718,6 @@
     "public": 0.9841821281520176,
     "repo": "digarcia33/parametro-golfo-stack4-deltanet",
     "rev": "dd3cfd91d2283c39c777d1d414b47e2a8b5ce8ca"
-  },
-  {
-    "pr": 245,
-    "authors": [
-      "dag00dag33"
-    ],
-    "public": 0.9849027266845247,
-    "repo": "digarcia33/parametro-golfo-stack4-dynk",
-    "rev": "e90211d8f2770b3bcd1ea9da2320a59ae17d67b3"
   },
   {
     "pr": 247,
@@ -1249,15 +889,6 @@
     "public": 0.94287158083985,
     "repo": "javipercor/minigolfo-golfo-titan-v5-memoria-v21-s102",
     "rev": "14e323712ec5236db424852e30e478f84bf177a9"
-  },
-  {
-    "pr": 278,
-    "authors": [
-      "maurovidal23"
-    ],
-    "public": 1.2350047940607944,
-    "repo": null,
-    "rev": null
   },
   {
     "pr": 281,
